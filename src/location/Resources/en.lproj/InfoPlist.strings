@@ -1,0 +1,2 @@
+"NSLocationUsageDescription" = "Calculate local daylight changes for this saver. Coordinates are not stored.";
+"NSLocationWhenInUseUsageDescription" = "Calculate local daylight changes for this saver. Coordinates are not stored.";

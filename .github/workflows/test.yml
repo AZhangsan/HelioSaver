@@ -1,0 +1,16 @@
+name: macOS checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Lint bundle resources
+        run: find src \( -name '*.plist' -o -name '*.strings' \) -exec plutil -lint {} +
+      - name: Verify the generator and both sample savers
+        run: make verify

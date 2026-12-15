@@ -1,0 +1,3 @@
+"schedule.error" = "Could not save the daylight schedule";
+"schedule.help" = "Check write access to your Library folder.";
+"ok" = "OK";

@@ -1,0 +1,2 @@
+"NSLocationUsageDescription" = "在这台 Mac 上计算屏保的日照切换时间，只保存时间表和更新状态，不记录经纬度。";
+"NSLocationWhenInUseUsageDescription" = "在这台 Mac 上计算屏保的日照切换时间，只保存时间表和更新状态，不记录经纬度。";

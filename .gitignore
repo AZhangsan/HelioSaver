@@ -1,0 +1,33 @@
+# Local input, generated savers and Core Location schedules
+*.heic
+*.HEIC
+*.heif
+*.HEIF
+*.saver/
+*.app/
+Sunlight.plist
+Hangzhou.plist
+.heliosaver-*/
+build/
+dist/
+DerivedData/
+*.dylib
+*.o
+*.dSYM/
+*.log
+*.zip
+
+# macOS and local tools
+.DS_Store
+._*
+.idea/
+.vscode/
+*.xcuserstate
+xcuserdata/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.p12
+*.mobileprovision
