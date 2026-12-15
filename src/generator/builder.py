@@ -98,17 +98,15 @@ def build_helper(contents, name, domain, flags):
 
 
 def build_solar(work, contents, image, key):
-    # The local SDK does not expose DynamicDesktop. Generate only a link-time
-    # description. The plug-in loads the actual implementation from macOS.
+    # Let Swift encode the framework path in its own TBD format. Xcode versions
+    # differ in how they serialize the link-time description.
     swift = ["xcrun", "swiftc", "-target", platform.machine() + "-apple-macos13", "-parse-as-library"]
     stub = work / "libDynamicDesktop.tbd"
     run(*swift, "-enable-library-evolution", "-module-name", "DynamicDesktop",
         "-emit-module", "-emit-module-path", work / "DynamicDesktop.swiftmodule",
-        "-emit-tbd", "-emit-tbd-path", stub, SOLAR / "DynamicDesktop.swift")
-    text, changes = re.subn(r"(?m)^install-name:.*$", "install-name: " + str(DYNAMIC_DESKTOP), stub.read_text())
-    if changes != 1:
-        raise ValueError("Unsupported Swift linker description for DynamicDesktop.")
-    stub.write_text(text)
+        "-emit-tbd", "-emit-tbd-path", stub,
+        "-Xfrontend", "-tbd-install_name", "-Xfrontend", DYNAMIC_DESKTOP,
+        SOLAR / "DynamicDesktop.swift")
     swift += ["-O", "-I", work, "-L", work, "-lDynamicDesktop", SOLAR / "Solar.swift"]
     engine = contents / "Frameworks/libHelioSolar.dylib"
     engine.parent.mkdir()
