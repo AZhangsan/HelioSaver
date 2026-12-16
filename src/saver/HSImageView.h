@@ -3,6 +3,7 @@
 @interface HSImageView : ScreenSaverView
 @property(nonatomic, strong) NSImage *picture;
 @property(nonatomic) NSInteger scene;
++ (NSBundle *)saverBundle;
 - (NSInteger)currentScene;
 - (void)selectScene:(NSInteger)index;
 - (BOOL)centered;

@@ -2,6 +2,7 @@
 #import <ImageIO/ImageIO.h>
 
 @implementation HSImageView
++ (NSBundle *)saverBundle { return [NSBundle bundleForClass:self]; }
 - (instancetype)initWithFrame:(NSRect)frame isPreview:(BOOL)preview {
     if ((self = [super initWithFrame:frame isPreview:preview])) {
         _scene = -1;
@@ -19,10 +20,11 @@
 // 只解码当前画面。两个屏幕共用同一张原图，设置面板使用较小的预览图。
 + (NSImage *)imageAtIndex:(NSInteger)index maxPixelSize:(NSInteger)limit {
     static __weak NSImage *shared;
+    static Class sharedOwner;
     static NSInteger sharedIndex = -1;
     NSImage *existing = shared;
-    if (!limit && sharedIndex == index && existing) return existing;
-    NSURL *url = [[NSBundle bundleForClass:HSImageView.class]
+    if (!limit && sharedOwner == self && sharedIndex == index && existing) return existing;
+    NSURL *url = [[self saverBundle]
                   URLForResource:@"Wallpaper" withExtension:@"heic"];
     if (!url) return nil;
     CGImageSourceRef source = CGImageSourceCreateWithURL((__bridge CFURLRef)url, NULL);
@@ -45,13 +47,13 @@
         size:NSMakeSize(CGImageGetWidth(image), CGImageGetHeight(image))];
     CGImageRelease(image);
     picture.cacheMode = NSImageCacheNever;
-    if (!limit) { sharedIndex = index; shared = picture; }
+    if (!limit) { sharedOwner = self; sharedIndex = index; shared = picture; }
     return picture;
 }
 
 - (void)selectScene:(NSInteger)index {
     if (self.scene == index && self.picture) return;
-    NSImage *picture = [HSImageView imageAtIndex:index maxPixelSize:self.isPreview ? 1024 : 0];
+    NSImage *picture = [self.class imageAtIndex:index maxPixelSize:self.isPreview ? 1024 : 0];
     if (picture) {
         self.picture = picture;
         self.scene = index;

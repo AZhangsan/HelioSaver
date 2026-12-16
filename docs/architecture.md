@@ -2,21 +2,33 @@
 
 [English guide](../README.md) · [中文指南](../README.zh-CN.md)
 
-## Build · 构建
+## Build and export · 构建与导出
 
 ```text
-HelioSaver.command
-  └─ src/generator/cli.py         Finder / CLI
-       └─ builder.py              inspect → compile → verify → sign
-            ├─ src/saver/         HSImageView + optional dynamic controls
-            ├─ src/solar/         DynamicDesktop bridge + calendar
-            ├─ src/location/      Core Location helper + schedule reader
-            └─ tests/Verify.m     offscreen tests + Finder thumbnails
+make dmg
+  ├─ scripts/build_app.py       → build/HelioSaver.app
+  │   ├─ SwiftUI + Swift        → window, command line and generator
+  │   ├─ Objective-C            → 1 / 3 / 5 frame renderers and Core Location helper
+  │   └─ Swift                  → solar engine and calendar tool
+  └─ scripts/package_dmg.sh     → dist/HelioSaver-<version>-<arch>.dmg + .sha256
+
+HelioSaver.app or HelioSaver.command <file> <name> [folder]
+  └─ src/generator/Generator.swift
+       ├─ ImageIO → check frames and create thumbnails
+       ├─ assemble the selected renderer and embedded HEIC
+       ├─ solar only → calendar, solar engine and location helper
+       └─ sign → verify → publish <name>.saver
 ```
 
-[Inspect.m](../src/generator/Inspect.m) checks the file with ImageIO. The generator copies the HEIC into a temporary bundle and derives a unique namespace from its contents and display name. Distinct Objective-C classes and Swift modules let the same host load several savers. The generator signs nested components first, verifies the result and moves the finished bundle into the output folder.
+[Build scripts](../scripts/) compile the native components once per app build. The disk image contains the app and an Applications shortcut. The app includes only the three named original examples from [wallpapers](../wallpapers/). SwiftUI and the CLI both call [Generator.swift](../src/generator/Generator.swift). Export runs locally using the prebuilt components and macOS `codesign`. The generator stages the bundle in the destination folder, signs nested code first, verifies the bundle and renames it atomically without replacing existing files.
 
-[Inspect.m](../src/generator/Inspect.m) 通过 ImageIO 检查文件。生成器把原图复制进临时安装包，根据文件内容和屏保名称生成独立标识。不同屏保使用独立的 Objective-C 类名和 Swift 模块名，避免在同一宿主中加载时冲突。生成器先签名内部组件，完成校验后才把成品移入输出目录。
+[构建脚本](../scripts/)在打包时编译原生组件。磁盘映像包含应用和「应用程序」快捷方式。应用按文件名只收录[三款原创示例](../wallpapers/)。SwiftUI 和命令行都调用 [Generator.swift](../src/generator/Generator.swift)。导出时直接使用预编译组件与 macOS 自带的 `codesign`。生成器在输出目录内临时组装屏保，从内到外签名，校验通过后原子重命名，保留已有同名文件。
+
+### Loading several savers · 多款屏保共存
+
+[Entry.m](../src/saver/Entry.m) registers a principal class using the hash of the name and the HEIC content. Savers share a renderer only when its source revision and frame count match. Each subclass returns its own bundle. The image cache, preferences, location schedules and settings notifications stay scoped to the selected wallpaper. The native [integration checks](../tests/Verify.m) load two five-frame savers in the same process.
+
+[Entry.m](../src/saver/Entry.m) 根据屏保名称和 HEIC 内容的摘要注册独立入口类。源码版本和画面数量相同的屏保可以共用渲染组件。每个入口类都指向自己的安装包，分别读取壁纸、偏好设置和定位时间表。图片缓存按入口类区分，设置通知按屏保标识区分。[原生集成测试](../tests/Verify.m)会在同一进程中同时加载两款五幅日照屏保。
 
 ## Rendering · 画面适配
 

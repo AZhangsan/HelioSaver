@@ -31,7 +31,7 @@ These commands assume an authenticated personal GitHub account. Check the active
 
 ```sh
 gh auth status
-git add -- .github .gitattributes .gitignore LICENSE README.md README.zh-CN.md CONTRIBUTING.md CHANGELOG.md HelioSaver.command Makefile src docs examples tests
+git add -- .github .gitattributes .gitignore LICENSE README.md README.zh-CN.md CONTRIBUTING.md CHANGELOG.md HelioSaver.command Build-DMG.command Makefile src docs examples tests scripts wallpapers/README.md wallpapers/4KBZ/README.md wallpapers/Sydney-Opera-House.heic wallpapers/Leifeng-Pagoda.heic wallpapers/Louvre-Pyramid.heic
 git diff --cached --stat
 login="$(gh api user --jq .login)"
 account_id="$(gh api user --jq .id)"
@@ -48,8 +48,8 @@ gh repo create HelioSaver --public --source=. --remote=origin --push \
 gh repo edit --add-topic macos,screensaver,heic,dynamic-wallpaper,core-location,swift,objective-c,multi-monitor
 ```
 
-在仓库的 **Settings → General → Social preview** 中上传 [social.png](assets/social.png)。首次发布建议提供源码，由使用者在自己的 Mac 上编译。每个生成的 `.saver` 都会内嵌原始图片。
+在仓库的 **Settings → General → Social preview** 中上传 [social.png](assets/social.png)。使用 `make dmg` 生成磁盘映像和校验文件。构建默认采用本地临时签名。公开发布时注明目标架构和签名、公证状态。生成的 `.saver` 会内嵌原图。
 
-Upload [social.png](assets/social.png) in the repository's **Settings → General → Social preview** section. For the initial release, share source code so users can build for their own Macs. Generated savers include the original image.
+Upload [social.png](assets/social.png) in the repository's **Settings → General → Social preview** section. Run `make dmg` to produce a disk image and checksum. Record the architecture, signing and notarization status in the release notes. The default build uses ad hoc signing. Generated savers include the original image.
 
 [GitHub CLI · Create](https://cli.github.com/manual/gh_repo_create) · [GitHub CLI · Edit](https://cli.github.com/manual/gh_repo_edit) · [GitHub social preview guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)

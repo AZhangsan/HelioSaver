@@ -11,6 +11,8 @@ static inline NSURL *HSLocationURL(NSURL *saver) {
                                                      inDomains:NSUserDomainMask].firstObject;
     }
     NSURL *support = [library URLByAppendingPathComponent:@"Application Support" isDirectory:YES];
-    NSURL *directory = [support URLByAppendingPathComponent:HELIO_DOMAIN isDirectory:YES];
+    NSString *domain = [NSBundle bundleWithURL:saver].bundleIdentifier;
+    if (!domain.length) return nil;
+    NSURL *directory = [support URLByAppendingPathComponent:domain isDirectory:YES];
     return [directory URLByAppendingPathComponent:@"Sunlight.plist"];
 }

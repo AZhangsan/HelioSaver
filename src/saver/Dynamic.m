@@ -3,31 +3,18 @@
 #import "HSNearby.h"
 #import <os/log.h>
 
-// Screen savers run in a system host. Read translations from this bundle.
-static NSString *HSText(NSString *key) {
-    static NSBundle *strings;
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-        NSBundle *saver = [NSBundle bundleForClass:HSImageView.class];
-        NSArray *languages = [NSBundle preferredLocalizationsFromArray:saver.localizations
-                                                        forPreferences:NSLocale.preferredLanguages];
-        NSString *folder = [languages.firstObject stringByAppendingPathExtension:@"lproj"];
-        strings = folder ? [NSBundle bundleWithURL:[saver.resourceURL URLByAppendingPathComponent:folder]] : nil;
-        if (!strings) strings = saver;
-    });
-    return [strings localizedStringForKey:key value:nil table:nil];
-}
-
 // The fixed scene tags use 1 through SCENES. Manual and Hangzhou use stable tags.
 enum { HSSun = 0, HSManual = 6, HSHangzhou = 7 };
 
-static NSString *const HSDomain = HELIO_DOMAIN;
-static NSString *const HSOptionsChanged = HELIO_DOMAIN ".optionsChanged";
+static NSString *HSText(NSBundle *strings, NSString *key) {
+    return [strings localizedStringForKey:key value:nil table:nil];
+}
+
 #if SCENES == 3
-static NSArray *HSNames(void) { return @[HSText(@"scene.first"), HSText(@"scene.second"), HSText(@"scene.third")]; }
+static NSArray *HSNames(NSBundle *strings) { return @[HSText(strings, @"scene.first"), HSText(strings, @"scene.second"), HSText(strings, @"scene.third")]; }
 static NSArray *HSDefaultTimes(void) { return @[@360, @900, @1080]; }
 #else
-static NSArray *HSNames(void) { return @[HSText(@"scene.dawn"), HSText(@"scene.day"), HSText(@"scene.afternoon"), HSText(@"scene.dusk"), HSText(@"scene.night")]; }
+static NSArray *HSNames(NSBundle *strings) { return @[HSText(strings, @"scene.dawn"), HSText(strings, @"scene.day"), HSText(strings, @"scene.afternoon"), HSText(strings, @"scene.dusk"), HSText(strings, @"scene.night")]; }
 static NSArray *HSDefaultTimes(void) { return @[@360, @480, @990, @1080, @1140]; }
 #endif
 
@@ -54,6 +41,8 @@ static BOOL HSValidTimes(NSArray *times) {
 
 @interface HSDynamicView : HSImageView
 @property(nonatomic, strong) ScreenSaverDefaults *prefs;
+@property(nonatomic, strong) NSBundle *strings;
+@property(nonatomic, copy) NSString *optionsNotification;
 @property(nonatomic, strong) NSPanel *optionsPanel;
 @property(nonatomic, strong) NSPopUpButton *modePicker;
 @property(nonatomic, strong) NSButton *framing;
@@ -71,11 +60,18 @@ static BOOL HSValidTimes(NSArray *times) {
 @implementation HSDynamicView
 - (instancetype)initWithFrame:(NSRect)frame isPreview:(BOOL)preview {
     if ((self = [super initWithFrame:frame isPreview:preview])) {
-        _nearby = [[HSNearby alloc] init];
-        _prefs = [ScreenSaverDefaults defaultsForModuleWithName:HSDomain];
+        NSBundle *saver = [self.class saverBundle];
+        NSArray *languages = [NSBundle preferredLocalizationsFromArray:saver.localizations
+                                                        forPreferences:NSLocale.preferredLanguages];
+        NSString *folder = [languages.firstObject stringByAppendingPathExtension:@"lproj"];
+        if (folder) _strings = [NSBundle bundleWithURL:[saver.resourceURL URLByAppendingPathComponent:folder]];
+        if (!_strings) _strings = saver;
+        _nearby = [[HSNearby alloc] initWithBundle:saver];
+        _prefs = [ScreenSaverDefaults defaultsForModuleWithName:saver.bundleIdentifier];
+        _optionsNotification = [saver.bundleIdentifier stringByAppendingString:@".optionsChanged"];
         self.animationTimeInterval = 1;
         [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(optionsChanged:)
-                                                   name:HSOptionsChanged object:nil];
+                                                   name:self.optionsNotification object:nil];
     }
     return self;
 }
@@ -94,7 +90,7 @@ static BOOL HSValidTimes(NSArray *times) {
 }
 
 - (HSDaylight *)sun {
-    if (!self.daylight) self.daylight = [[HSDaylight alloc] initWithSystemEngine:YES];
+    if (!self.daylight) self.daylight = [[HSDaylight alloc] initWithBundle:[self.class saverBundle] systemEngine:YES];
     return self.daylight;
 }
 
@@ -114,7 +110,7 @@ static BOOL HSValidTimes(NSArray *times) {
     }
     NSDateComponents *now = [NSCalendar.autoupdatingCurrentCalendar
         components:(NSCalendarUnitHour | NSCalendarUnitMinute) fromDate:date];
-    return [HSDynamicView sceneAtMinute:now.hour * 60 + now.minute mode:mode schedule:self.schedule];
+    return [self.class sceneAtMinute:now.hour * 60 + now.minute mode:mode schedule:self.schedule];
 }
 
 - (NSInteger)currentScene { return [self sceneAtDate:NSDate.date]; }
@@ -176,24 +172,24 @@ static BOOL HSValidTimes(NSArray *times) {
     self.optionsPanel = [[NSPanel alloc] initWithContentRect:NSMakeRect(0, 0, 604, 336)
         styleMask:NSWindowStyleMaskTitled backing:NSBackingStoreBuffered defer:NO];
     self.optionsPanel.releasedWhenClosed = NO;
-    self.optionsPanel.title = [NSBundle bundleForClass:HSDynamicView.class].infoDictionary[@"CFBundleDisplayName"];
+    self.optionsPanel.title = [self.class saverBundle].infoDictionary[@"CFBundleDisplayName"];
     NSView *content = [[HSPanelBackground alloc] initWithFrame:self.optionsPanel.contentView.bounds];
     self.optionsPanel.contentView = content;
-    NSTextField *heading = [NSTextField labelWithString:[NSBundle bundleForClass:HSDynamicView.class].infoDictionary[@"CFBundleDisplayName"]];
+    NSTextField *heading = [NSTextField labelWithString:[self.class saverBundle].infoDictionary[@"CFBundleDisplayName"]];
     heading.lineBreakMode = NSLineBreakByTruncatingTail;
     heading.font = [NSFont systemFontOfSize:19 weight:NSFontWeightSemibold];
     heading.frame = NSMakeRect(24, 288, 326, 28);
     [content addSubview:heading];
     self.modePicker = [[NSPopUpButton alloc] initWithFrame:NSMakeRect(370, 287, 212, 29) pullsDown:NO];
-    [self.modePicker addItemWithTitle:HSText(@"mode.local")];
-    [self.modePicker addItemWithTitle:HSText(@"mode.fixed")];
+    [self.modePicker addItemWithTitle:HSText(self.strings, @"mode.local")];
+    [self.modePicker addItemWithTitle:HSText(self.strings, @"mode.fixed")];
     self.modePicker.lastItem.tag = HSHangzhou;
-    [self.modePicker addItemWithTitle:HSText(@"mode.manual")];
+    [self.modePicker addItemWithTitle:HSText(self.strings, @"mode.manual")];
     self.modePicker.lastItem.tag = HSManual;
     [self.modePicker.menu addItem:NSMenuItem.separatorItem];
     self.modePicker.itemArray.firstObject.tag = HSSun;
     for (NSInteger i = 0; i < SCENES; ++i) {
-        [self.modePicker addItemWithTitle:[HSText(@"mode.single") stringByAppendingString:HSNames()[i]]];
+        [self.modePicker addItemWithTitle:[HSText(self.strings, @"mode.single") stringByAppendingString:HSNames(self.strings)[i]]];
         self.modePicker.lastItem.tag = i+1;
     }
     self.modePicker.target = self;
@@ -204,14 +200,14 @@ static BOOL HSValidTimes(NSArray *times) {
     for (NSInteger i = 0; i < SCENES; i++) {
         CGFloat x = 24 + (5-SCENES)*56.5 + 113*i;
         NSImageView *tile = [NSImageView imageViewWithImage:
-            [HSDynamicView imageAtIndex:i maxPixelSize:300]];
+            [self.class imageAtIndex:i maxPixelSize:300]];
         tile.frame = NSMakeRect(x, 200, 104, 59);
         tile.wantsLayer = YES;
         tile.layer.cornerRadius = 6;
         tile.layer.masksToBounds = YES;
         tile.imageScaling = NSImageScaleProportionallyUpOrDown;
         [content addSubview:tile];
-        NSTextField *label = [NSTextField labelWithString:HSNames()[i]];
+        NSTextField *label = [NSTextField labelWithString:HSNames(self.strings)[i]];
         label.frame = NSMakeRect(x, 171, 104, 22);
         label.alignment = NSTextAlignmentCenter;
         [content addSubview:label];
@@ -236,23 +232,23 @@ static BOOL HSValidTimes(NSArray *times) {
     self.message = [NSTextField labelWithString:@""];
     self.message.frame = NSMakeRect(24, 101, 556, 23);
     [content addSubview:self.message];
-    self.framing = [NSButton checkboxWithTitle:HSText(@"center") target:nil action:NULL];
+    self.framing = [NSButton checkboxWithTitle:HSText(self.strings, @"center") target:nil action:NULL];
     self.framing.frame = NSMakeRect(22, 72, 250, 23);
     [content addSubview:self.framing];
-    self.locate = [NSButton buttonWithTitle:HSText(@"refresh") target:self action:@selector(updateLocation:)];
+    self.locate = [NSButton buttonWithTitle:HSText(self.strings, @"refresh") target:self action:@selector(updateLocation:)];
     self.locate.frame = NSMakeRect(424, 66, 164, 32);
     [content addSubview:self.locate];
     NSBox *divider = [[NSBox alloc] initWithFrame:NSMakeRect(24, 59, 556, 1)];
     divider.boxType = NSBoxSeparator;
     [content addSubview:divider];
-    NSButton *reset = [NSButton buttonWithTitle:HSText(@"reset") target:self action:@selector(reset:)];
+    NSButton *reset = [NSButton buttonWithTitle:HSText(self.strings, @"reset") target:self action:@selector(reset:)];
     reset.frame = NSMakeRect(16, 12, 100, 34);
     [content addSubview:reset];
-    NSButton *cancel = [NSButton buttonWithTitle:HSText(@"cancel") target:self action:@selector(cancel:)];
+    NSButton *cancel = [NSButton buttonWithTitle:HSText(self.strings, @"cancel") target:self action:@selector(cancel:)];
     cancel.frame = NSMakeRect(412, 12, 85, 34);
     cancel.keyEquivalent = @"\033";
     [content addSubview:cancel];
-    NSButton *ok = [NSButton buttonWithTitle:HSText(@"save") target:self action:@selector(save:)];
+    NSButton *ok = [NSButton buttonWithTitle:HSText(self.strings, @"save") target:self action:@selector(save:)];
     ok.frame = NSMakeRect(498, 12, 88, 34);
     ok.keyEquivalent = @"\r";
     [content addSubview:ok];
@@ -273,7 +269,7 @@ static BOOL HSValidTimes(NSArray *times) {
         return;
     }
     [self.nearby refreshInteractive:YES];
-    self.message.stringValue = HSText(@"locating");
+    self.message.stringValue = HSText(self.strings, @"locating");
 }
 
 // One picture may appear at both dawn and dusk. Keep every start time.
@@ -304,22 +300,22 @@ static BOOL HSValidTimes(NSArray *times) {
     for (NSTextField *label in self.sunLabels) label.hidden = !solar;
     self.message.textColor = NSColor.secondaryLabelColor;
     if (!solar) {
-        self.message.stringValue = mode == HSManual ? HSText(@"manual.help") :
-            HSText(@"single.help");
+        self.message.stringValue = mode == HSManual ? HSText(self.strings, @"manual.help") :
+            HSText(self.strings, @"single.help");
         return;
     }
 
     NSDate *today = NSDate.date;
     BOOL here = (mode == HSSun);
     BOOL current = here && [self.nearby sceneAtDate:today] >= 0;
-    self.locate.title = [self.nearby.state isEqual:@"pending"] ? HSText(@"allow") :
-                        [self.nearby.state isEqual:@"denied"] ? HSText(@"settings") : HSText(@"refresh");
+    self.locate.title = [self.nearby.state isEqual:@"pending"] ? HSText(self.strings, @"allow") :
+                        [self.nearby.state isEqual:@"denied"] ? HSText(self.strings, @"settings") : HSText(self.strings, @"refresh");
     if (current) {
         [self displayTransitions:[self.nearby transitionsAtDate:today]];
         NSDateFormatter *fmt = [NSDateFormatter new];
-        fmt.dateFormat = HSText(@"date");
-        NSString *status = [self.nearby.state isEqual:@"ready"] ? HSText(@"current") : HSText(@"last");
-        self.message.stringValue = [NSString stringWithFormat:HSText(@"updated"), status,
+        fmt.dateFormat = HSText(self.strings, @"date");
+        NSString *status = [self.nearby.state isEqual:@"ready"] ? HSText(self.strings, @"current") : HSText(self.strings, @"last");
+        self.message.stringValue = [NSString stringWithFormat:HSText(self.strings, @"updated"), status,
                                     [fmt stringFromDate:self.nearby.updated]];
         return;
     }
@@ -328,15 +324,15 @@ static BOOL HSValidTimes(NSArray *times) {
     NSArray *changes = self.sun.transitions;
     [self displayTransitions:changes];
     if (changes && here) {
-        if ([self.nearby.state isEqual:@"pending"]) self.message.stringValue = HSText(@"pending");
-        else if ([self.nearby.state isEqual:@"denied"]) self.message.stringValue = HSText(@"denied");
-        else self.message.stringValue = HSText(@"unavailable");
+        if ([self.nearby.state isEqual:@"pending"]) self.message.stringValue = HSText(self.strings, @"pending");
+        else if ([self.nearby.state isEqual:@"denied"]) self.message.stringValue = HSText(self.strings, @"denied");
+        else self.message.stringValue = HSText(self.strings, @"unavailable");
     } else if (changes) {
-        NSString *source = self.sun.source == HSDaylightSystem ? HSText(@"system") : HSText(@"cache");
-        self.message.stringValue = [NSString stringWithFormat:HSText(@"hangzhou"),
+        NSString *source = self.sun.source == HSDaylightSystem ? HSText(self.strings, @"system") : HSText(self.strings, @"cache");
+        self.message.stringValue = [NSString stringWithFormat:HSText(self.strings, @"hangzhou"),
             (long)day.month, (long)day.day, source];
     } else {
-        self.message.stringValue = HSText(@"fallback");
+        self.message.stringValue = HSText(self.strings, @"fallback");
     }
 }
 
@@ -355,14 +351,14 @@ static BOOL HSValidTimes(NSArray *times) {
     NSInteger mode = self.modePicker.selectedItem.tag;
     if (mode == HSManual && !HSValidTimes(values)) {
         self.message.textColor = NSColor.systemRedColor;
-        self.message.stringValue = HSText(@"order");
+        self.message.stringValue = HSText(self.strings, @"order");
         return;
     }
     if (HSValidTimes(values)) [self.prefs setObject:values forKey:@"Minutes"];
     [self.prefs setBool:self.framing.state == NSControlStateValueOff forKey:@"LeftBias"];
     [self.prefs setInteger:mode forKey:@"Mode"];
     [self.prefs synchronize];
-    [NSNotificationCenter.defaultCenter postNotificationName:HSOptionsChanged object:nil];
+    [NSNotificationCenter.defaultCenter postNotificationName:self.optionsNotification object:nil];
     [self closePanel:NSModalResponseOK];
 }
 

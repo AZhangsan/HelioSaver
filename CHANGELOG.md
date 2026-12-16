@@ -1,10 +1,12 @@
 # Changelog · 版本记录
 
-## 0.1.0 · Unreleased · 待发布
+## [v0.1.0](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.0) · 2026-12-16
 
+- Preview HEIC frames in the SwiftUI app and export without compiling on the user’s Mac. / 在 SwiftUI 应用中预览 HEIC 各幅画面，直接生成屏保。
+- Package the app in a drag-and-drop DMG with an illustrated, bilingual setup window and a SHA-256 checksum. / 提供拖放安装的 DMG、中英文山景安装界面和 SHA-256 校验文件。
 - Generate a locally signed macOS screen saver from a still or supported solar HEIC. / 将静态或受支持的日照 HEIC 生成为本机签名的 macOS 屏保。
 - Crop independently per display and choose local daylight, Hangzhou, a custom schedule or a fixed scene. / 每块显示器独立裁切，支持当前位置日照、杭州日照、自定时间和固定画面。
 - Keep location optional and store only the computed schedule and status. / 定位按需授权，仅保存计算后的时间表和状态。
-- Include English and Simplified Chinese options, original sample wallpapers generated from Swift and checks for multi-display rendering. / 提供中英文选项、Swift 生成的原创示例及多屏渲染测试。
+- Try three original 4K wallpapers in English or Simplified Chinese. / 提供中英文界面，内置悉尼歌剧院、雷峰塔和卢浮宫玻璃金字塔三款原创 4K 壁纸。
 
 Solar mode depends on the private macOS DynamicDesktop framework. / 日照模式依赖 macOS 非公开的 DynamicDesktop 框架。

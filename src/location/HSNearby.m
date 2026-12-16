@@ -5,23 +5,23 @@
 @implementation HSNearby {
     NSDate *_lastRead;
     NSDate *_checked;
+    NSURL *_saver;
 }
-static NSDate *lastLaunch;
+// Share location refreshes across displays of the same wallpaper.
+static NSMutableDictionary<NSURL *, NSDate *> *launchTimes;
 
-- (instancetype)init {
-    NSURL *saver = [NSBundle bundleForClass:HSNearby.class].bundleURL;
-    return [self initWithFile:HSLocationURL(saver)];
-}
-
-- (instancetype)initWithFile:(NSURL *)file {
+- (instancetype)initWithBundle:(NSBundle *)saver {
     if ((self = [super init])) {
-        _file = file;
+        _saver = saver.bundleURL;
+        _file = HSLocationURL(_saver);
+        if (!launchTimes) launchTimes = [NSMutableDictionary dictionary];
         [self readIfNeeded:YES];
     }
     return self;
 }
 
 - (void)readIfNeeded:(BOOL)force {
+    NSDate *lastLaunch = launchTimes[_saver];
     BOOL recent = lastLaunch && fabs(lastLaunch.timeIntervalSinceNow) < 125;
     if (!force && _lastRead && fabs(_lastRead.timeIntervalSinceNow) < (recent ? 0.8 : 15)) return;
     _lastRead = NSDate.date;
@@ -51,19 +51,20 @@ static NSDate *lastLaunch;
 - (void)refreshInteractive:(BOOL)interactive {
     [self readIfNeeded:YES];
     if (!interactive) {
+        NSDate *lastLaunch = launchTimes[_saver];
         // 两个屏幕共用一次定位。未经用户请求，不从锁定屏幕发起首次授权。
         NSTimeInterval interval = [_state isEqual:@"ready"] ? 120 : 30;
         if ([_state isEqual:@"pending"] || (lastLaunch && fabs(lastLaunch.timeIntervalSinceNow) < 60) ||
             (_checked && fabs(_checked.timeIntervalSinceNow) < interval)) return;
     }
-    NSURL *app = [[NSBundle bundleForClass:HSNearby.class].bundleURL
+    NSURL *app = [_saver
                   URLByAppendingPathComponent:@"Contents/Helpers/HelioLocation.app"];
     NSWorkspaceOpenConfiguration *config = NSWorkspaceOpenConfiguration.configuration;
     config.activates = interactive;
     config.addsToRecentItems = NO;
     config.promptsUserIfNeeded = interactive;
 
-    lastLaunch = NSDate.date;
+    launchTimes[_saver] = NSDate.date;
     [NSWorkspace.sharedWorkspace openApplicationAtURL:app configuration:config
         completionHandler:^(NSRunningApplication *instance, NSError *error) {
             if (error) os_log_error(OS_LOG_DEFAULT,"HelioSaver helper launch error: %{public}ld",(long)error.code);

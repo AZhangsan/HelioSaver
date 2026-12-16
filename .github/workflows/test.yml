@@ -12,5 +12,7 @@ jobs:
           persist-credentials: false
       - name: Lint bundle resources
         run: find src \( -name '*.plist' -o -name '*.strings' \) -exec plutil -lint {} +
-      - name: Verify the generator and both sample savers
+      - name: Verify the generator and native screen savers
         run: make verify
+      - name: Build and verify the disk image
+        run: make dmg

@@ -4,6 +4,8 @@
 
 Turn a HEIC wallpaper into a native macOS screen saver that follows local daylight and fills each display without stretching the image.
 
+**[Download v0.1.0 for Apple silicon · DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.0/HelioSaver-0.1.0-arm64.dmg)** · [Release notes and checksum](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.0)
+
 ![Sydney Opera House at dawn, sunset and night](docs/assets/sydney-daylight.png)
 
 **Sunset over Sydney Harbour, timed to your city.** In Hangzhou, the sails of the Sydney Opera House turn gold as the sun sinks over West Lake. Take your Mac to London with location enabled, and the same scene follows the sun there. On a MacBook and a wide monitor, you'll see the same light and a slightly different view of the harbour.
@@ -14,18 +16,28 @@ Each `.saver` includes a copy of its wallpaper. You can install several, switch 
 
 ## Quick start
 
-Use a Mac with **Xcode Command Line Tools** and Python 3.9 or later at `/usr/bin/python3`. The build targets macOS 13 or later and the architecture of the Mac running the command. Tested on **macOS 15.7.7, Apple silicon**. If the tools are missing, run `xcode-select --install`.
+1. Open the [Apple silicon disk image](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.0/HelioSaver-0.1.0-arm64.dmg) and drag **HelioSaver.app** into **Applications**. If you have the source, [build the app first](#build-from-source).
+2. Click **Choose HEIC** or drop a file into the window. You can also pick Sydney Opera House, Leifeng Pagoda or the Louvre Pyramid from **Examples**. Clicking a thumbnail changes the preview. The export keeps all frames.
+3. Name your saver, choose a folder and click **Create screen saver**. The default is `~/Downloads/HelioSaver/`. Solar wallpapers take a little longer while the app calculates the daylight schedule.
+4. Click **Open installer** or double-click the new `.saver` in Finder. After installation, select it in **System Settings → Screen Saver** and click **Preview**. Enable **Show on all Spaces** to use it on every display. [Apple's settings guide](https://support.apple.com/guide/mac-help/mchlp1227/15.0/mac/15.0)
 
-1. Download the source ZIP from GitHub or clone this repository. Keep the extracted folder together.
-2. Double-click **[HelioSaver.command](HelioSaver.command)** in Finder. Choose a HEIC file and name the saver. For the example above, select `wallpapers/Sydney-Opera-House.heic` and enter `Sydney Harbour`.
-3. Finder selects the finished bundle in `~/Downloads/HelioSaver/`. Double-click it and install for the current user.
-4. In **System Settings → Screen Saver**, select your saver and click **Preview**. Enable **Show on all Spaces** to use it on every display. [Apple's settings guide](https://support.apple.com/guide/mac-help/mchlp1227/15.0/mac/15.0)
+<img src="docs/assets/app-en.png" width="800" alt="HelioSaver with five scenes of Sydney Harbour and controls for the name and output folder">
 
-The command builds and signs the bundle locally. Installation stays under your control. If Finder cannot run the launcher, open Terminal in the project folder and run `bash HelioSaver.command`.
+## Build from source
+
+Source builds use Xcode Command Line Tools and `/usr/bin/python3` on a Mac. Run `xcode-select --install` if the tools are missing. Extract the source ZIP or clone this repository, then double-click [Build-DMG.command](Build-DMG.command) or run the following command at the repository root.
+
+```sh
+make dmg
+```
+
+- `build/HelioSaver.app` is a standalone Mac app. Run `make app` to build just the app, or double-click [HelioSaver.command](HelioSaver.command) to build and open it.
+- `dist/` contains the disk image and its SHA-256 checksum. The filename includes the version and build architecture, for example `HelioSaver-0.1.0-arm64.dmg`. The app and screen savers target macOS 13 or later. Tested on macOS 15.7.7 on Apple silicon.
+- Once you have the app, exporting a saver requires no source tree, Python or Xcode. The default build uses an ad hoc signature and has no Developer ID signature or Apple notarization. macOS may block downloaded copies on other Macs.
 
 ## Try the demo
 
-From the repository root, build the Sydney Harbour saver and open the installer.
+The command line and the app use the same generator. From the repository root, build the Sydney Harbour saver and open the installer.
 
 ```sh
 ./HelioSaver.command "wallpapers/Sydney-Opera-House.heic" "Sydney Harbour" ./build/savers
@@ -88,15 +100,17 @@ open "build/savers/Ridge Solar.saver"
 </details>
 
 ```sh
-make test      # Python unit tests
-make verify    # Unit tests plus native builds in a temporary directory
+make test      # Check export, input validation and localized resources
+make verify    # Also test 1, 3 and 5 frames, dual displays and multiple savers
 ```
 
 The checks exercise single and dual displays, scene selection, previews, signatures and local schedules using fixed test locations. They do not install a saver or request your location.
 
 | Directory | Responsibility |
 | --- | --- |
-| [src/generator](src/generator/) | File picker, CLI, HEIC inspection, build and signing |
+| [src/app](src/app/) | SwiftUI window, file picker, preview and CLI entry point |
+| [src/generator](src/generator/) | Swift HEIC inspection, bundle assembly and signing |
+| [scripts](scripts/) | Compile app and saver components, draw the icon and package the DMG |
 | [src/saver](src/saver/) | Shared renderer, dynamic settings and translations |
 | [src/solar](src/solar/) | Swift daylight queries and Hangzhou calendar |
 | [src/location](src/location/) | Optional location helper and schedule reader |

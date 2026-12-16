@@ -21,24 +21,26 @@ static BOOL HSCheckTransitions(NSArray *values) {
 }
 
 @implementation HSDaylight {
+    NSBundle *_saver;
     id<HSSolarQueries> _system;
     NSDate *_midnight;
     NSArray *_events;
     NSDictionary<NSString *, NSArray *> *_days;
 }
 
-- (instancetype)initWithSystemEngine:(BOOL)enabled {
+- (instancetype)initWithBundle:(NSBundle *)bundle systemEngine:(BOOL)enabled {
     if ((self = [super init])) {
+        _saver = bundle;
         _calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
         _calendar.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
         if (enabled) {
-            NSBundle *bundle = [NSBundle bundleForClass:HSDaylight.class];
             // 将非公开的系统接口隔离到可选模块。系统不支持时主屏保仍可独立运行。
             static Class engineClass;
             static dispatch_once_t once;
             dispatch_once(&once, ^{
                 NSURL *lib = [bundle.privateFrameworksURL URLByAppendingPathComponent:@"libHelioSolar.dylib"];
-                if (lib && dlopen(lib.fileSystemRepresentation, RTLD_NOW | RTLD_LOCAL)) {
+                engineClass = NSClassFromString(HELIO_ENGINE_CLASS);
+                if (!engineClass && lib && dlopen(lib.fileSystemRepresentation, RTLD_NOW | RTLD_LOCAL)) {
                     engineClass = NSClassFromString(HELIO_ENGINE_CLASS);
                 }
             });
@@ -60,7 +62,7 @@ static BOOL HSCheckTransitions(NSArray *values) {
         _source = HSDaylightSystem;
         if (!HSCheckTransitions(_events)) {
             if (!_days) {
-                NSURL *file = [[NSBundle bundleForClass:HSDaylight.class]
+                NSURL *file = [_saver
                                URLForResource:@"Hangzhou" withExtension:@"plist"];
                 if (file) _days = [NSDictionary dictionaryWithContentsOfURL:file];
             }

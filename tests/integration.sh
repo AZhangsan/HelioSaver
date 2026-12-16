@@ -4,18 +4,28 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 work="$(mktemp -d "${TMPDIR:-/tmp}/heliosaver-test.XXXXXXXX")"
 trap 'rm -rf "$work"' EXIT
-xcrun swift examples/MakeWallpaper.swift "$work/inputs"
-for input in "Ridge" "Ridge Solar"; do
+xcrun swiftc examples/MakeWallpaper.swift -o "$work/fixtures"
+"$work/fixtures" "$work/inputs"
+xcrun clang -O2 -fobjc-arc -I src/solar -framework ScreenSaver -framework Cocoa tests/Verify.m -o "$work/verify"
+for input in "Ridge" "Ridge Solar" "Sydney-Opera-House" "Leifeng-Pagoda"; do
     name="$input $RANDOM"
-    ./HelioSaver.command "$work/inputs/$input.heic" "$name" "$work/savers"
+    image="$work/inputs/$input.heic"
+    if [[ ! -e "$image" ]]; then image="wallpapers/$input.heic"; fi
+    ./HelioSaver.command "$image" "$name" "$work/savers"
     bundle="$work/savers/$name.saver"
     codesign --verify --deep --strict "$bundle"
-    cmp "$work/inputs/$input.heic" "$bundle/Contents/Resources/Wallpaper.heic"
+    cmp "$image" "$bundle/Contents/Resources/Wallpaper.heic"
     if [[ "$input" == "Ridge" ]]; then
         test ! -d "$bundle/Contents/Helpers"
-        test ! -d "$bundle/Contents/Frameworks"
+        test ! -f "$bundle/Contents/Frameworks/libHelioSolar.dylib"
     else
         test -x "$bundle/Contents/Helpers/HelioLocation.app/Contents/MacOS/HelioLocation"
         test -s "$bundle/Contents/Resources/Hangzhou.plist"
+    fi
+    if [[ "$input" == "Sydney-Opera-House" ]]; then first="$bundle"; fi
+    if [[ "$input" == "Leifeng-Pagoda" ]]; then
+        "$work/verify" "$bundle" "$first"
+    else
+        "$work/verify" "$bundle"
     fi
 done

@@ -16,5 +16,9 @@
 	<string>13.0</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSLocationUsageDescription</key>
+	<string>Calculate local daylight changes for this saver. Coordinates are not stored.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Calculate local daylight changes for this saver. Coordinates are not stored.</string>
 </dict>
 </plist>

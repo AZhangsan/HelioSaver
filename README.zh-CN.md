@@ -4,6 +4,8 @@
 
 将 HEIC 壁纸制作成 macOS 原生屏保，随当地日照切换画面，在每台显示器上等比例铺满。
 
+**[下载 v0.1.0 · Apple 芯片版 DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.0/HelioSaver-0.1.0-arm64.dmg)** · [发布说明和校验文件](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.0)
+
 ![悉尼歌剧院的清晨、傍晚和夜晚](docs/assets/sydney-daylight.png)
 
 **在杭州看悉尼港的日落。** 当夕阳落向西湖，屏幕上悉尼歌剧院的帆形屋顶也染上了金色。允许定位后，带着 Mac 去伦敦，同一张壁纸就会跟随伦敦的日照切换。MacBook 内置屏和外接宽屏显示同一时刻的海港，宽屏能多看到两侧的景色。
@@ -14,18 +16,28 @@
 
 ## 快速开始
 
-需要一台 Mac、**Xcode 命令行工具**和 `/usr/bin/python3` 提供的 Python 3.9 或更高版本。编译目标为 macOS 13 及以上版本，生成的插件适配本机架构。已在 **macOS 15.7.7、Apple 芯片**上测试。缺少命令行工具时，先运行 `xcode-select --install`。
+1. 打开 [Apple 芯片版 DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.0/HelioSaver-0.1.0-arm64.dmg)，把 **HelioSaver.app** 拖入「应用程序」并打开。只有源码时，可按下面的[打包步骤](#从源码打包)生成应用。
+2. 点「选择 HEIC」或把文件拖入窗口。也可以从「示例壁纸」选择悉尼歌剧院、雷峰塔或卢浮宫。点击缩略图只会改变预览，导出时保留整份 HEIC。
+3. 输入屏保名称，确认输出位置，点「生成屏保」。默认保存到 `~/Downloads/HelioSaver/`。动态壁纸会在本机计算日照时间表。
+4. 完成后点「打开安装程序」，或在访达中双击生成的 `.saver`。安装后到**系统设置 → 屏幕保护程序**选择并预览。多屏同显时可打开「在所有空间中显示」。[Apple 设置说明](https://support.apple.com/zh-cn/guide/mac-help/mchlp1227/15.0/mac/15.0)
 
-1. 从 GitHub 下载源码 ZIP 并解压，或克隆仓库。保留完整项目目录。
-2. 在访达中双击 **[HelioSaver.command](HelioSaver.command)**，选择 HEIC 壁纸，为屏保取名。要试用上图中的场景，选择 `wallpapers/Sydney-Opera-House.heic`，名称填 `Sydney Harbour`。
-3. 完成后，访达会选中 `~/Downloads/HelioSaver/` 下的安装包。双击该文件，选择仅为当前用户安装。
-4. 进入**系统设置 → 屏幕保护程序**，选择新屏保并点「预览」。需要多屏同显时，打开「在所有空间中显示」。[Apple 设置说明](https://support.apple.com/zh-cn/guide/mac-help/mchlp1227/15.0/mac/15.0)
+<img src="docs/assets/app-zh.png" width="800" alt="HelioSaver 中文界面，左边预览悉尼歌剧院五个时段，右边设置屏保名称与输出位置">
 
-工具在本机编译和签名，安装由你确认。如果无法双击启动，在项目根目录打开终端，运行 `bash HelioSaver.command`。
+## 从源码打包
+
+在 Mac 上用 Xcode 命令行工具和 `/usr/bin/python3` 构建。缺少工具时先运行 `xcode-select --install`。下载并解压源码或克隆仓库后，双击 [Build-DMG.command](Build-DMG.command)，或在项目根目录运行以下命令。
+
+```sh
+make dmg
+```
+
+- `build/HelioSaver.app` 是可独立运行的图形应用。只构建应用可用 `make app`，也可以双击 [HelioSaver.command](HelioSaver.command) 构建并打开。
+- `dist/` 包含磁盘映像和 SHA-256 校验文件。文件名标明版本和构建架构，例如 `HelioSaver-0.1.0-arm64.dmg`。应用和导出的屏保均以 macOS 13 为最低目标，已在 macOS 15.7.7 的 Apple 芯片 Mac 上测试。
+- 安装应用后，导出屏保无需项目源码、Python 或 Xcode。默认构建使用本地临时签名，未做 Developer ID 签名或 Apple 公证。其他 Mac 打开下载的应用时可能出现安全提示。
 
 ## 运行示例
 
-在项目根目录运行以下命令，生成悉尼歌剧院屏保并打开安装界面。
+命令行和图形界面使用相同的生成器。在项目根目录执行以下命令，生成悉尼歌剧院屏保并打开安装界面。
 
 ```sh
 ./HelioSaver.command "wallpapers/Sydney-Opera-House.heic" "Sydney Harbour" ./build/savers
@@ -88,15 +100,17 @@ open "build/savers/Ridge Solar.saver"
 </details>
 
 ```sh
-make test      # 运行 Python 单元测试
-make verify    # 运行单元测试，在临时目录构建并验证两份示例
+make test      # 验证导出、输入校验和双语资源
+make verify    # 额外验证 1、3、5 幅 HEIC、双屏和多款屏保共存
 ```
 
 测试覆盖单屏和双屏渲染、选图、预览、签名及固定测试地点的日照计算。测试不会安装屏保，也不会请求 Mac 的实际位置。
 
 | 目录 | 职责 |
 | --- | --- |
-| [src/generator](src/generator/) | 文件选择、命令行、HEIC 检查、编译和签名 |
+| [src/app](src/app/) | SwiftUI 窗口、文件选择、预览和命令行入口 |
+| [src/generator](src/generator/) | Swift 生成器，检查 HEIC、组装并签名屏保 |
+| [scripts](scripts/) | 编译应用和屏保组件，制作图标与 DMG |
 | [src/saver](src/saver/) | 共用渲染逻辑、动态设置面板和双语资源 |
 | [src/solar](src/solar/) | Swift 日照查询和杭州备用时间表 |
 | [src/location](src/location/) | 可选定位程序和时间表读取 |

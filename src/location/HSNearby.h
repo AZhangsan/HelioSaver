@@ -5,7 +5,7 @@
 @property(nonatomic, readonly) NSDate *updated;
 @property(nonatomic, readonly) NSArray *events;
 @property(nonatomic, readonly) NSURL *file;
-- (instancetype)initWithFile:(NSURL *)file;
+- (instancetype)initWithBundle:(NSBundle *)saver;
 - (void)readIfNeeded:(BOOL)force;
 - (void)refreshInteractive:(BOOL)interactive;
 - (NSInteger)sceneAtDate:(NSDate *)date;

@@ -11,6 +11,7 @@
 @end
 
 @protocol HSRenderChecks
++ (NSBundle *)saverBundle;
 + (NSRect)cropForImage:(NSSize)source viewport:(NSSize)target centered:(BOOL)centered;
 + (NSInteger)sceneAtMinute:(NSInteger)minute mode:(NSInteger)mode schedule:(NSArray *)times;
 - (void)selectScene:(NSInteger)index;
@@ -24,12 +25,7 @@
 
 typedef ScreenSaverView<HSRenderChecks> HSView;
 
-static void WritePNG(NSBitmapImageRep *rep, NSString *path) {
-    NSData *file = [rep representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
-    CHECK(file.length > 0 && [file writeToFile:path atomically:YES]);
-}
-
-static void Render(HSView *view, int w, int h, NSString *name) {
+static void Render(HSView *view, int w, int h) {
     view.frame = NSMakeRect(0, 0, w, h);
     NSBitmapImageRep *bmp = [[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL
         pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO
@@ -60,22 +56,21 @@ static void Render(HSView *view, int w, int h, NSString *name) {
         if (i%w == w-1) sums[3] += c;
     }
     for (int i=0; i<4; i++) if (sums[i]==0) puts("The source has a black edge.");
-    if (name) WritePNG(bmp,name);
     printf("Frame %ld · %d × %d · opaque\n",(long)view.scene,w,h);
 }
 
-static void CheckSolar(NSBundle *bundle, HSView *view) {
+static void CheckSolar(NSBundle *bundle, HSView *view, int count) {
     Class<HSRenderChecks> cls = bundle.principalClass;
     NSMutableArray *minutes = [NSMutableArray array];
-    for (NSInteger i = 0; i < SCENES; i++) [minutes addObject:@(60 * (i + 1))];
-    for (NSInteger i = 0; i < SCENES; i++) {
+    for (NSInteger i = 0; i < count; i++) [minutes addObject:@(60 * (i + 1))];
+    for (NSInteger i = 0; i < count; i++) {
         NSInteger start = [minutes[i] integerValue];
         CHECK([cls sceneAtMinute:start mode:6 schedule:minutes] == i);
-        CHECK([cls sceneAtMinute:start-1 mode:6 schedule:minutes] == (i+SCENES-1)%SCENES);
+        CHECK([cls sceneAtMinute:start-1 mode:6 schedule:minutes] == (i+count-1)%count);
         CHECK([cls sceneAtMinute:0 mode:i+1 schedule:minutes] == i);
     }
     HSDaylight *live = view.sun;
-    HSDaylight *cache = [[[live class] alloc] initWithSystemEngine:NO];
+    HSDaylight *cache = [[[live class] alloc] initWithBundle:bundle systemEngine:NO];
     NSDate *day = [live.calendar startOfDayForDate:NSDate.date];
     CHECK([cache sceneAtDate:day] >= 0 && cache.source == HSDaylightCalendar);
     CHECK([live sceneAtDate:day] >= 0 && live.source == HSDaylightSystem);
@@ -87,7 +82,7 @@ static void CheckSolar(NSBundle *bundle, HSView *view) {
     // Fixed test points exercise local schedules without requesting location access.
     const double points[][2] = {{51.51,-0.12}, {-33.86,151.21}};
     NSURL *url = [bundle URLForResource:@"Wallpaper" withExtension:@"heic"];
-    Class engine = NSClassFromString(HELIO_ENGINE_CLASS);
+    Class engine = NSClassFromString(bundle.infoDictionary[@"HSSolarClass"]);
     for (int i = 0; i < 2; i++) {
         id<HSMovingChecks> model = [(id<HSMovingChecks>)[engine alloc]
             initWithURL:url latitude:points[i][0] longitude:points[i][1]];
@@ -109,42 +104,64 @@ static void CheckSolar(NSBundle *bundle, HSView *view) {
 
 int main(int argc, const char *argv[]) {
  @autoreleasepool {
-    CHECK(argc == 3);
+    CHECK(argc >= 2);
     [NSApplication sharedApplication];
     [NSApp setActivationPolicy:NSApplicationActivationPolicyProhibited];
     NSBundle *bundle = [NSBundle bundleWithPath:@(argv[1])];
     CHECK(bundle && [bundle loadAndReturnError:NULL]);
     Class klass = bundle.principalClass;
     CHECK([klass isSubclassOfClass:ScreenSaverView.class]);
+    int count = [bundle.infoDictionary[@"HSScenes"] intValue];
+    CHECK(count == 1 || count == 3 || count == 5);
+    CHECK([[(Class<HSRenderChecks>)klass saverBundle].bundleIdentifier isEqual:bundle.bundleIdentifier]);
     HSView *outer = [[klass alloc] initWithFrame:NSMakeRect(0,0,1920,1080) isPreview:NO];
     HSView *inner = [[klass alloc] initWithFrame:NSMakeRect(0,0,1512,982) isPreview:NO];
     [outer startAnimation]; [inner startAnimation];
     CHECK([inner isAnimating]);
-    if (SCENES > 1) {
+    if (count > 1) {
         CHECK(inner.hasConfigureSheet && inner.configureSheet != nil);
-        CHECK(inner.times.count == SCENES && inner.sunLabels.count == SCENES);
-        CheckSolar(bundle,inner);
+        CHECK(inner.times.count == count && inner.sunLabels.count == count);
+        CheckSolar(bundle,inner,count);
         puts("Hangzhou schedule matches macOS for all 1,440 minutes");
     }
-    NSString *dir = @(argv[2]);
-    [inner selectScene:SCENES == 1 ? 0 : 1];
-    Render(inner,90,58,[dir stringByAppendingPathComponent:@"Thumbnail.png"]);
-    Render(inner,180,116,[dir stringByAppendingPathComponent:@"Thumbnail@2x.png"]);
+    for (NSString *name in @[@"Thumbnail", @"Thumbnail@2x"]) {
+        NSURL *url = [bundle URLForResource:name withExtension:@"png"];
+        NSImageRep *bitmap = [NSBitmapImageRep imageRepWithContentsOfURL:url];
+        int scale = [name hasSuffix:@"@2x"] ? 2 : 1;
+        CHECK(bitmap && bitmap.pixelsWide == 90*scale && bitmap.pixelsHigh == 58*scale);
+    }
+    [inner selectScene:count == 1 ? 0 : 1];
+    Render(inner,90,58);
+    Render(inner,180,116);
     [outer animateOneFrame]; [inner animateOneFrame];
     CHECK(outer.picture && inner.picture && outer.scene == inner.scene);
-    Render(outer,3840,2160,nil); Render(inner,3024,1964,nil);
+    Render(outer,3840,2160); Render(inner,3024,1964);
     [outer stopAnimation]; outer = nil;
     puts("Single display");
-    for(int i=0;i<SCENES;i++) @autoreleasepool {
+    for(int i=0;i<count;i++) @autoreleasepool {
       [inner selectScene:i]; CHECK(inner.scene==i);
-      Render(inner,3024,1964,nil); Render(inner,3840,2160,nil);
+      Render(inner,3024,1964); Render(inner,3840,2160);
     }
-    Render(inner,3024,1900,nil);
-    [inner stopAnimation]; [inner startAnimation]; [inner animateOneFrame]; Render(inner,3024,1964,nil);
+    Render(inner,3024,1900);
+    [inner stopAnimation]; [inner startAnimation]; [inner animateOneFrame]; Render(inner,3024,1964);
     puts("Reconnect second display");
     outer = [[klass alloc] initWithFrame:NSMakeRect(0,0,1920,1080) isPreview:NO];
     [outer startAnimation]; [inner animateOneFrame]; CHECK(outer.scene==inner.scene);
-    Render(outer,3840,2160,nil); Render(inner,3024,1964,nil);
+    Render(outer,3840,2160); Render(inner,3024,1964);
+    if (argc == 3) {
+        NSBundle *other = [NSBundle bundleWithPath:@(argv[2])];
+        CHECK([other loadAndReturnError:NULL]);
+        Class second = other.principalClass;
+        CHECK(second && second != klass && [second superclass] == [klass superclass]);
+        CHECK([[(Class<HSRenderChecks>)second saverBundle].bundleIdentifier isEqual:other.bundleIdentifier]);
+        HSView *next = [[second alloc] initWithFrame:outer.frame isPreview:NO];
+        [outer selectScene:0]; [next selectScene:0];
+        CHECK(outer.picture && next.picture && outer.picture != next.picture);
+        CHECK([outer.configureSheet.title isEqual:bundle.infoDictionary[@"CFBundleDisplayName"]]);
+        CHECK([next.configureSheet.title isEqual:other.infoDictionary[@"CFBundleDisplayName"]]);
+        CHECK([next.sun sceneAtDate:NSDate.date] >= 0);
+        puts("Independent screen savers share one renderer");
+    }
     [outer stopAnimation]; [inner stopAnimation]; puts("Rendering checks passed");
  }
 }
