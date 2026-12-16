@@ -2,18 +2,22 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Try the demo](#try-the-demo) · [MIT](LICENSE)
 
-Turn a HEIC wallpaper into a native macOS screen saver. Each display gets its own proportional crop, and a solar wallpaper can follow daylight as you travel.
+Turn a HEIC wallpaper into a native macOS screen saver that follows local daylight and fills each display without stretching the image.
 
-![The three scenes in the Ridge Solar example, shown at dawn, in daylight and at night](docs/assets/ridge.png)
+![Sydney Opera House at dawn, sunset and night](docs/assets/sydney-daylight.png)
 
-HelioSaver builds one self-contained `.saver` per wallpaper. Install several, switch between them in System Settings, and keep the original files wherever you like. Changing your desktop wallpaper later leaves the selected saver in place.
+**Sunset over Sydney Harbour, timed to your city.** In Hangzhou, the sails of the Sydney Opera House turn gold as the sun sinks over West Lake. Take your Mac to London with location enabled, and the same scene follows the sun there. On a MacBook and a wide monitor, you'll see the same light and a slightly different view of the harbour.
+
+[Download Sydney Opera House · 4K HEIC](https://raw.githubusercontent.com/AZhangsan/HelioSaver/main/wallpapers/Sydney-Opera-House.heic) · [Browse all three wallpapers](wallpapers/README.md)
+
+Each `.saver` includes a copy of its wallpaper. You can install several, switch between them in System Settings and change your desktop wallpaper independently.
 
 ## Quick start
 
 Use a Mac with **Xcode Command Line Tools** and Python 3.9 or later at `/usr/bin/python3`. The build targets macOS 13 or later and the architecture of the Mac running the command. Tested on **macOS 15.7.7, Apple silicon**. If the tools are missing, run `xcode-select --install`.
 
 1. Download the source ZIP from GitHub or clone this repository. Keep the extracted folder together.
-2. Double-click **[HelioSaver.command](HelioSaver.command)** in Finder. Choose a HEIC file and give the saver a name.
+2. Double-click **[HelioSaver.command](HelioSaver.command)** in Finder. Choose a HEIC file and name the saver. For the example above, select `wallpapers/Sydney-Opera-House.heic` and enter `Sydney Harbour`.
 3. Finder selects the finished bundle in `~/Downloads/HelioSaver/`. Double-click it and install for the current user.
 4. In **System Settings → Screen Saver**, select your saver and click **Preview**. Enable **Show on all Spaces** to use it on every display. [Apple's settings guide](https://support.apple.com/guide/mac-help/mchlp1227/15.0/mac/15.0)
 
@@ -21,14 +25,14 @@ The command builds and signs the bundle locally. Installation stays under your c
 
 ## Try the demo
 
-No wallpaper collection needed. In a fresh checkout, run the following from the repository root.
+From the repository root, build the Sydney Harbour saver and open the installer.
 
 ```sh
-make demo
-open "build/savers/Ridge Solar.saver"
+./HelioSaver.command "wallpapers/Sydney-Opera-House.heic" "Sydney Harbour" ./build/savers
+open "build/savers/Sydney Harbour.saver"
 ```
 
-[The example script](examples/MakeWallpaper.swift) draws a landscape and writes two original HEIC files under `build/examples/`. The generator creates **Ridge.saver** for a still and **Ridge Solar.saver** for daylight changes. The second command starts the installer for the dynamic example.
+Select **Sydney Harbour → Options → Daylight · My location** and click **Allow location**. To use the same scene on your desktop, choose the same HEIC as a dynamic wallpaper in System Settings.
 
 To build a saver from your own wallpaper, supply the input, a display name and an optional output folder.
 
@@ -46,9 +50,9 @@ The result is `build/savers/Lake at Dusk.saver`. An existing output or installed
 | Three or five images with solar metadata recognized by macOS | Local daylight, Hangzhou daylight, custom times or a fixed scene. |
 | Light/dark pairs, clock-only files, other image counts | Unsupported. The generator stops before installation. |
 
-The solar mode reads the wallpaper's own mapping from sun position to scene. A picture can appear more than once in a day. In this example, the same warm sky appears in the morning and again before sunset.
+The HEIC maps the sun's position to a scene. On December 15, 2026 in Hangzhou, the Sydney Harbour saver switches to Dusk at 17:09 and Night at 17:47. The times change with the date and location.
 
-<img src="docs/assets/options-en.png" width="604" alt="Ridge Solar settings showing two start times for the warm scene and an optional location button">
+<img src="docs/assets/sydney-options-en.png" width="604" alt="Sydney Harbour settings showing five scenes from dawn to night and the start time for each in Hangzhou">
 
 - **Daylight · My location** — Click **Allow location** in Options. Without a recent local schedule, the saver uses Hangzhou. To match your desktop, select the same dynamic HEIC for both. Location refresh times can differ slightly.
 - **Daylight · Hangzhou** — Follows the sun in Hangzhou, China, without requesting the Mac's position.
@@ -67,6 +71,22 @@ The solar mode reads the wallpaper's own mapping from sun position to scene. A p
 
 ## Development
 
+<details>
+<summary>Generate the Ridge examples from Swift</summary>
+
+![Ridge Solar at dawn, in daylight and at night](docs/assets/ridge.png)
+
+```sh
+make demo
+open "build/savers/Ridge Solar.saver"
+```
+
+[MakeWallpaper.swift](examples/MakeWallpaper.swift) draws a landscape and writes two HEIC files to `build/examples/`. The build produces **Ridge.saver** for a still and **Ridge Solar.saver** for daylight changes. In Ridge Solar the warm sky appears twice a day, so the first scene has two start times.
+
+<img src="docs/assets/options-en.png" width="604" alt="Ridge Solar settings with two start times for the first scene">
+
+</details>
+
 ```sh
 make test      # Python unit tests
 make verify    # Unit tests plus native builds in a temporary directory
@@ -80,6 +100,7 @@ The checks exercise single and dual displays, scene selection, previews, signatu
 | [src/saver](src/saver/) | Shared renderer, dynamic settings and translations |
 | [src/solar](src/solar/) | Swift daylight queries and Hangzhou calendar |
 | [src/location](src/location/) | Optional location helper and schedule reader |
+| [wallpapers](wallpapers/) | Three original 4K solar HEIC files |
 | [examples](examples/) · [tests](tests/) | Original sample generator and validation |
 
 [Contributing](CONTRIBUTING.md) · [Release notes](CHANGELOG.md) · [MIT license](LICENSE)

@@ -2,18 +2,22 @@
 
 [English](README.md) · **简体中文** · [运行示例](#运行示例) · [MIT 许可证](LICENSE)
 
-把 HEIC 壁纸制作成 macOS 原生屏保。每台显示器按自己的比例铺满画面，日照动态壁纸还能跟随所在城市的昼夜变化切换。
+将 HEIC 壁纸制作成 macOS 原生屏保，随当地日照切换画面，在每台显示器上等比例铺满。
 
-![Ridge Solar 示例中的清晨、白天和夜晚](docs/assets/ridge.png)
+![悉尼歌剧院的清晨、傍晚和夜晚](docs/assets/sydney-daylight.png)
 
-每份壁纸都会生成一个独立的 `.saver` 文件。可以同时安装多款屏保，在系统设置中切换。屏保内置原图副本，安装后可以移动源文件。以后更换桌面壁纸，已选中的屏保会继续使用原来的图片。
+**在杭州看悉尼港的日落。** 当夕阳落向西湖，屏幕上悉尼歌剧院的帆形屋顶也染上了金色。允许定位后，带着 Mac 去伦敦，同一张壁纸就会跟随伦敦的日照切换。MacBook 内置屏和外接宽屏显示同一时刻的海港，宽屏能多看到两侧的景色。
+
+[下载悉尼歌剧院 · 4K HEIC](https://raw.githubusercontent.com/AZhangsan/HelioSaver/main/wallpapers/Sydney-Opera-House.heic) · [浏览全部三款壁纸](wallpapers/README.md)
+
+每个 `.saver` 都内置一份壁纸。你可以同时安装多款屏保，在系统设置中切换。移动源文件或更换桌面壁纸后，已安装的屏保仍可独立使用。
 
 ## 快速开始
 
 需要一台 Mac、**Xcode 命令行工具**和 `/usr/bin/python3` 提供的 Python 3.9 或更高版本。编译目标为 macOS 13 及以上版本，生成的插件适配本机架构。已在 **macOS 15.7.7、Apple 芯片**上测试。缺少命令行工具时，先运行 `xcode-select --install`。
 
 1. 从 GitHub 下载源码 ZIP 并解压，或克隆仓库。保留完整项目目录。
-2. 在访达中双击 **[HelioSaver.command](HelioSaver.command)**，选择 HEIC 壁纸，为屏保取名。
+2. 在访达中双击 **[HelioSaver.command](HelioSaver.command)**，选择 HEIC 壁纸，为屏保取名。要试用上图中的场景，选择 `wallpapers/Sydney-Opera-House.heic`，名称填 `Sydney Harbour`。
 3. 完成后，访达会选中 `~/Downloads/HelioSaver/` 下的安装包。双击该文件，选择仅为当前用户安装。
 4. 进入**系统设置 → 屏幕保护程序**，选择新屏保并点「预览」。需要多屏同显时，打开「在所有空间中显示」。[Apple 设置说明](https://support.apple.com/zh-cn/guide/mac-help/mchlp1227/15.0/mac/15.0)
 
@@ -21,14 +25,14 @@
 
 ## 运行示例
 
-没有自己的动态壁纸也能试用。第一次解压源码后，在项目根目录执行以下命令。
+在项目根目录运行以下命令，生成悉尼歌剧院屏保并打开安装界面。
 
 ```sh
-make demo
-open "build/savers/Ridge Solar.saver"
+./HelioSaver.command "wallpapers/Sydney-Opera-House.heic" "Sydney Harbour" ./build/savers
+open "build/savers/Sydney Harbour.saver"
 ```
 
-[示例脚本](examples/MakeWallpaper.swift) 会绘制一组原创山景，在 `build/examples/` 中生成两份 HEIC。工具随后生成静态屏保 **Ridge.saver** 和日照屏保 **Ridge Solar.saver**。第二条命令打开动态屏保安装界面。
+安装后，在「屏幕保护程序」中选择 **Sydney Harbour → 选项 → 随日照切换 · 当前位置**，点「允许定位」。如果希望桌面和屏保显示相同的景色，在系统设置的「墙纸」中选择同一份 HEIC，并启用动态模式。
 
 要换成自己的壁纸，依次传入文件路径、屏保名称和可选的输出目录。
 
@@ -46,9 +50,9 @@ open "build/savers/Ridge Solar.saver"
 | 含 3 幅或 5 幅画面，且 macOS 能识别其太阳位置规则的 HEIC | 可选当前位置日照、杭州日照、自定时间或固定画面 |
 | 仅含浅色和深色两幅图、仅按时钟切换或画面数量不符 | 暂不支持，工具会停止生成 |
 
-日照模式读取壁纸自己的太阳位置与画面对应关系。同一幅画面一天可以出现多次。下图中的暖色天空在清晨和傍晚都会出现，因此「画面一」下面有两个时间。
+日照模式根据 HEIC 中记录的太阳位置选择画面。以 2026 年 12 月 15 日的杭州为例，悉尼港在 17:09 进入暮色，17:47 切换为夜景。日期和地点变化时，面板中的切换时间也会随之调整。
 
-<img src="docs/assets/options-zh.png" width="604" alt="Ridge Solar 屏保选项。画面一有两个切换时刻，还可选择允许定位">
+<img src="docs/assets/sydney-options-zh.png" width="604" alt="悉尼港屏保设置，列出从清晨到夜晚的五幅画面及其在杭州的切换时间">
 
 - **随日照切换 · 当前位置**　打开「选项」，点「允许定位」。没有可用的本地时间表时，默认采用杭州日照。如需和桌面同步，两边选用同一份动态 HEIC。定位刷新时间不同，切换时刻可能略有差异。
 - **随日照切换 · 杭州**　固定按杭州的太阳位置切换，无需请求 Mac 定位。
@@ -67,6 +71,22 @@ open "build/savers/Ridge Solar.saver"
 
 ## 开发与测试
 
+<details>
+<summary>用 Swift 生成 Ridge 山景示例</summary>
+
+![Ridge Solar 示例中的清晨、白天和夜晚](docs/assets/ridge.png)
+
+```sh
+make demo
+open "build/savers/Ridge Solar.saver"
+```
+
+[示例脚本](examples/MakeWallpaper.swift) 绘制山景，在 `build/examples/` 中生成两份 HEIC。工具随后生成静态屏保 **Ridge.saver** 和日照屏保 **Ridge Solar.saver**。这款日照屏保的暖色天空在清晨和傍晚各出现一次，因此「画面一」下方有两个切换时刻。
+
+<img src="docs/assets/options-zh.png" width="604" alt="Ridge Solar 屏保选项，画面一有两个切换时刻">
+
+</details>
+
 ```sh
 make test      # 运行 Python 单元测试
 make verify    # 运行单元测试，在临时目录构建并验证两份示例
@@ -80,6 +100,7 @@ make verify    # 运行单元测试，在临时目录构建并验证两份示例
 | [src/saver](src/saver/) | 共用渲染逻辑、动态设置面板和双语资源 |
 | [src/solar](src/solar/) | Swift 日照查询和杭州备用时间表 |
 | [src/location](src/location/) | 可选定位程序和时间表读取 |
+| [wallpapers](wallpapers/) | 三份原创 4K 日照动态 HEIC 壁纸 |
 | [examples](examples/) · [tests](tests/) | 原创示例生成器和测试 |
 
 [参与开发](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT 许可证](LICENSE)

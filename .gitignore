@@ -31,3 +31,8 @@ __pycache__/
 .env.*
 *.p12
 *.mobileprovision
+
+# Only the three original landscape illustrations are distributed with HelioSaver.
+!/wallpapers/Leifeng-Pagoda.heic
+!/wallpapers/Sydney-Opera-House.heic
+!/wallpapers/Louvre-Pyramid.heic
