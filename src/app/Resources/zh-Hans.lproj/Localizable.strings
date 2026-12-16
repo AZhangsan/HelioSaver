@@ -30,7 +30,7 @@
 "error.exists" = "输出位置或系统中已有同名屏保，请换一个名称。";
 "error.kit" = "应用缺少组件，请从磁盘映像重新复制 HelioSaver。";
 "error.sign" = "屏保签名或校验失败，请尝试保存到 Mac 的本地文件夹。";
-"error.solar" = "macOS 无法计算日照时间表，请选择含日照信息的动态壁纸或静态 HEIC。";
+"error.solar" = "无法生成日照表。请确认 HEIC 包含有效的日照信息，或选择静态 HEIC。";
 "error.install" = "无法打开安装程序，请在访达中双击 .saver 文件。";
 "quit.title" = "正在生成屏保";
 "quit.note" = "请等导出完成后再关闭 HelioSaver。";

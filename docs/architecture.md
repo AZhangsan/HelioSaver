@@ -38,14 +38,14 @@ HelioSaver.app or HelioSaver.command <file> <name> [folder]
 
 ## Daylight · 日照切换
 
-[DynamicDesktop.swift](../src/solar/DynamicDesktop.swift) contains declarations used to produce a temporary link description. [Solar.swift](../src/solar/Solar.swift) calls the private macOS framework at runtime. The system framework itself is not distributed. If the interface changes, regenerate and verify the demo on that macOS release before using solar mode.
+[Solar.swift](../src/solar/Solar.swift) reads `apple_desktop:solar` from the HEIC and groups the samples by morning and afternoon. The exporter and location helper use the same [USNO solar equations](https://aa.usno.navy.mil/faq/sun_approx) and altitude thresholds calibrated in Hangzhou. The engine checks the frame each minute and narrows each detected change to the second.
 
-[DynamicDesktop.swift](../src/solar/DynamicDesktop.swift) 提供生成临时链接描述所需的声明。[Solar.swift](../src/solar/Solar.swift) 在运行时调用本机的非公开系统框架。仓库不分发系统框架。系统升级后如遇接口变更，请先在新系统上重新生成并验证动态示例。
+[Solar.swift](../src/solar/Solar.swift) 读取 HEIC 的 `apple_desktop:solar` 数据，按方位角将采样点分为上午和下午两组。导出程序和定位助手使用同一套 [USNO 太阳位置公式](https://aa.usno.navy.mil/faq/sun_approx)，根据在杭州校准的高度角阈值选图。引擎每分钟检查一次画面，检测到变化后用二分查找确定切换秒数。
 
 | Mode · 模式 | How a scene is selected · 选图逻辑 |
 | --- | --- |
 | Local · 当前位置 | Use a valid schedule updated within 24 hours, then fall back to Hangzhou. 使用 24 小时内更新的有效定位时间表，缺失时采用杭州日照。 |
-| Hangzhou · 杭州 | Query the system, then use the six-year calendar, then the manual schedule. 先查系统，再读取六年备用时间表，最后使用手动时间。 |
+| Hangzhou · 杭州 | Calculate locally, then fall back to the six-year calendar and finally the manual schedule. 先在本机计算，再读取六年备用时间表，最后使用手动时间。 |
 | Manual · 自定时间 | Compare local minutes with increasing start times. 按本地时钟和递增的起始时间切换。 |
 | Fixed · 固定画面 | Render the chosen index. 直接显示选中的画面。 |
 

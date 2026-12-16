@@ -1,5 +1,10 @@
 # Changelog · 版本记录
 
+## [v0.1.1](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.1) · 2026-12-16
+
+- 修复 macOS 27.2.1 上的动态屏保生成失败。导出和定位切换改用本地 USNO 日照计算。
+- Fix solar HEIC export on macOS 27.2.1. Export and location-based switching now use local USNO calculations.
+
 ## [v0.1.0](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.0) · 2026-12-16
 
 - Preview HEIC frames in the SwiftUI app and export without compiling on the user’s Mac. / 在 SwiftUI 应用中预览 HEIC 各幅画面，直接生成屏保。

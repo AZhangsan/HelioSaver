@@ -70,13 +70,13 @@ static void CheckSolar(NSBundle *bundle, HSView *view, int count) {
         CHECK([cls sceneAtMinute:0 mode:i+1 schedule:minutes] == i);
     }
     HSDaylight *live = view.sun;
-    HSDaylight *cache = [[[live class] alloc] initWithBundle:bundle systemEngine:NO];
+    HSDaylight *cache = [[[live class] alloc] initWithBundle:bundle liveEngine:NO];
     NSDate *day = [live.calendar startOfDayForDate:NSDate.date];
     CHECK([cache sceneAtDate:day] >= 0 && cache.source == HSDaylightCalendar);
-    CHECK([live sceneAtDate:day] >= 0 && live.source == HSDaylightSystem);
+    CHECK([live sceneAtDate:day] >= 0 && live.source == HSDaylightLive);
     for (int t = 0; t < 86400; t += 60) @autoreleasepool {
         NSDate *date = [day dateByAddingTimeInterval:t];
-        NSInteger index = [live systemSceneAtDate:date];
+        NSInteger index = [live liveSceneAtDate:date];
         CHECK([live sceneAtDate:date] == index && [cache sceneAtDate:date] == index);
     }
     // Fixed test points exercise local schedules without requesting location access.
@@ -122,7 +122,7 @@ int main(int argc, const char *argv[]) {
         CHECK(inner.hasConfigureSheet && inner.configureSheet != nil);
         CHECK(inner.times.count == count && inner.sunLabels.count == count);
         CheckSolar(bundle,inner,count);
-        puts("Hangzhou schedule matches macOS for all 1,440 minutes");
+        puts("Hangzhou schedule matches live solar calculation for all 1,440 minutes");
     }
     for (NSString *name in @[@"Thumbnail", @"Thumbnail@2x"]) {
         NSURL *url = [bundle URLForResource:name withExtension:@"png"];

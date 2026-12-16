@@ -22,19 +22,19 @@ static BOOL HSCheckTransitions(NSArray *values) {
 
 @implementation HSDaylight {
     NSBundle *_saver;
-    id<HSSolarQueries> _system;
+    id<HSSolarQueries> _live;
     NSDate *_midnight;
     NSArray *_events;
     NSDictionary<NSString *, NSArray *> *_days;
 }
 
-- (instancetype)initWithBundle:(NSBundle *)bundle systemEngine:(BOOL)enabled {
+- (instancetype)initWithBundle:(NSBundle *)bundle liveEngine:(BOOL)enabled {
     if ((self = [super init])) {
         _saver = bundle;
         _calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
         _calendar.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
         if (enabled) {
-            // 将非公开的系统接口隔离到可选模块。系统不支持时主屏保仍可独立运行。
+            // 日照模块不可用时，屏保仍能读取随包提供的日历。
             static Class engineClass;
             static dispatch_once_t once;
             dispatch_once(&once, ^{
@@ -46,7 +46,7 @@ static BOOL HSCheckTransitions(NSArray *values) {
             });
             NSURL *url = [bundle URLForResource:@"Wallpaper" withExtension:@"heic"];
             if (url && [engineClass instancesRespondToSelector:@selector(transitionsFromMidnight:)])
-                _system = [(id<HSSolarQueries>)[engineClass alloc] initWithURL:url];
+                _live = [(id<HSSolarQueries>)[engineClass alloc] initWithURL:url];
         }
     }
     return self;
@@ -58,8 +58,8 @@ static BOOL HSCheckTransitions(NSArray *values) {
     if (seconds < 0 || seconds >= 86400) {
         _midnight = [_calendar startOfDayForDate:date];
         seconds = [date timeIntervalSinceDate:_midnight];
-        _events = [_system transitionsFromMidnight:_midnight];
-        _source = HSDaylightSystem;
+        _events = [_live transitionsFromMidnight:_midnight];
+        _source = HSDaylightLive;
         if (!HSCheckTransitions(_events)) {
             if (!_days) {
                 NSURL *file = [_saver
@@ -85,7 +85,7 @@ static BOOL HSCheckTransitions(NSArray *values) {
     return -1;
 }
 
-- (NSInteger)systemSceneAtDate:(NSDate *)date {
-    return _system ? [_system sceneAtDate:date] : -1;
+- (NSInteger)liveSceneAtDate:(NSDate *)date {
+    return _live ? [_live sceneAtDate:date] : -1;
 }
 @end

@@ -2,7 +2,7 @@
 
 typedef NS_ENUM(NSInteger, HSDaylightSource) {
     HSDaylightUnavailable,
-    HSDaylightSystem,
+    HSDaylightLive,
     HSDaylightCalendar
 };
 
@@ -11,7 +11,7 @@ typedef NS_ENUM(NSInteger, HSDaylightSource) {
 @property(nonatomic, readonly) HSDaylightSource source;
 @property(nonatomic, readonly) NSArray<NSArray<NSNumber *> *> *transitions;
 @property(nonatomic, readonly) NSCalendar *calendar;
-- (instancetype)initWithBundle:(NSBundle *)bundle systemEngine:(BOOL)enabled;
+- (instancetype)initWithBundle:(NSBundle *)bundle liveEngine:(BOOL)enabled;
 - (NSInteger)sceneAtDate:(NSDate *)date;
-- (NSInteger)systemSceneAtDate:(NSDate *)date;
+- (NSInteger)liveSceneAtDate:(NSDate *)date;
 @end

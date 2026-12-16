@@ -30,7 +30,7 @@
 "error.exists" = "A screen saver with this name already exists. Choose another name.";
 "error.kit" = "The app is missing a component. Copy HelioSaver from the disk image again.";
 "error.sign" = "Could not sign or verify the screen saver. Try a local folder on your Mac.";
-"error.solar" = "macOS could not calculate the daylight schedule. Choose a solar HEIC or a still image.";
+"error.solar" = "Could not generate the daylight schedule. Choose a solar HEIC or a still image.";
 "error.install" = "Could not open the installer. Open the .saver file in Finder.";
 "quit.title" = "A screen saver is being created";
 "quit.note" = "Wait for the export to finish before closing HelioSaver.";

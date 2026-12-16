@@ -15,7 +15,6 @@ SOLAR = SRC / "solar"
 LOCATION = SRC / "location"
 BUILD = ROOT / "build"
 FRAMEWORKS = ("AppKit", "ScreenSaver", "Foundation", "ImageIO", "CoreGraphics", "QuartzCore")
-DYNAMIC_DESKTOP = "/System/Library/PrivateFrameworks/DynamicDesktop.framework/Versions/A/DynamicDesktop"
 SWIFT = ["xcrun", "swiftc", "-target", platform.machine() + "-apple-macos13", "-parse-as-library"]
 EXAMPLES = ("Leifeng-Pagoda", "Sydney-Opera-House", "Louvre-Pyramid")
 
@@ -44,14 +43,8 @@ def runtime_version():
     return digest.hexdigest()[:16]
 
 
-def compile_solar(work, kit, helpers, module):
-    # Have the active Swift compiler write a link description for the system framework.
-    run(*SWIFT, "-enable-library-evolution", "-module-name", "DynamicDesktop",
-        "-emit-module", "-emit-module-path", work / "DynamicDesktop.swiftmodule",
-        "-emit-tbd", "-emit-tbd-path", work / "libDynamicDesktop.tbd",
-        "-Xfrontend", "-tbd-install_name", "-Xfrontend", DYNAMIC_DESKTOP,
-        SOLAR / "DynamicDesktop.swift")
-    swift = SWIFT + ["-O", "-I", work, "-L", work, "-lDynamicDesktop", SOLAR / "Solar.swift"]
+def compile_solar(kit, helpers, module):
+    swift = SWIFT + ["-O", SOLAR / "Solar.swift"]
     engine = kit / "libHelioSolar.dylib"
     run(*swift, "-module-name", module, "-emit-library", "-Xlinker", "-install_name",
         "-Xlinker", "@rpath/libHelioSolar.dylib", "-o", engine)
@@ -96,7 +89,7 @@ def assemble(work):
     version = runtime_version()
     module = "HelioSolar" + version
     engine = f'-DHELIO_ENGINE_CLASS=@"{module}.SolarEngine"'
-    compile_solar(work, kit, helpers, module)
+    compile_solar(kit, helpers, module)
     compile_renderers(kit, version, engine)
     clang(engine, LOCATION / "LocationHelper.m", "-framework", "CoreLocation",
           "-o", kit / "HelioLocation")

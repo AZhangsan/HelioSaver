@@ -99,6 +99,30 @@ class GeneratorTests(unittest.TestCase):
         self.export("Not solar", self.images / "frame 3.HEIC")
         self.assertFalse(list(self.output.iterdir()))
 
+    def test_portable_solar_dependencies(self):
+        paths = ["Helpers/HelioCalendar", "Resources/Kit/libHelioSolar.dylib",
+                 "Resources/Kit/HelioLocation", "MacOS/HelioSaver"]
+        for item in paths:
+            with self.subTest(component=item):
+                deps = subprocess.check_output(["otool", "-L", APP / "Contents" / item])
+                self.assertNotIn(b"DynamicDesktop", deps)
+
+    def test_sydney_hangzhou_schedule(self):
+        image = ROOT / "wallpapers/Sydney-Opera-House.heic"
+        bundle = self.export(self.root.name, image, success=True)
+        days = plistlib.loads((bundle / "Contents/Resources/Hangzhou.plist").read_bytes())
+        self.assertIn(len(days), (2190, 2191, 2192))
+        for row in days.values():
+            self.assertEqual(row[0][0], 0)
+            self.assertEqual([index for _, index in row], [4, 0, 1, 2, 3, 4])
+            self.assertTrue(all(0 <= previous[0] < current[0] < 86400
+                                for previous, current in zip(row, row[1:])))
+        # Reference times on macOS 15.7.7, 2026-12-16 in Hangzhou.
+        if "1797350400" in days:
+            expected = [0, 22638, 30582, 55055, 61779, 64049]
+            for (start, _), reference in zip(days["1797350400"], expected):
+                self.assertLessEqual(abs(start - reference), 60)
+
     def test_only_original_examples_are_bundled(self):
         files = list(APP.rglob("*.heic"))
         self.assertEqual(sorted(f.name for f in files), [

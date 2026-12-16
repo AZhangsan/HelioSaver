@@ -27,7 +27,7 @@
 "pending" = "Using Hangzhou. Allow location to follow local daylight.";
 "denied" = "Location is off. Using daylight in Hangzhou.";
 "unavailable" = "Location unavailable. Using daylight in Hangzhou.";
-"system" = "macOS Dynamic Desktop";
+"live" = "HelioSaver local calculation";
 "cache" = "Built-in schedule";
 "hangzhou" = "Hangzhou · %02ld/%02ld · Daily daylight changes (%@)";
 "fallback" = "Daylight unavailable. Using the custom schedule.";

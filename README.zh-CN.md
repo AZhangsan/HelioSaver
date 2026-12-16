@@ -4,7 +4,7 @@
 
 将 HEIC 壁纸制作成 macOS 原生屏保，随当地日照切换画面，在每台显示器上等比例铺满。
 
-**[下载 v0.1.0 · Apple 芯片版 DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.0/HelioSaver-0.1.0-arm64.dmg)** · [发布说明和校验文件](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.0)
+**[下载 v0.1.1 · Apple 芯片版 DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.1/HelioSaver-0.1.1-arm64.dmg)** · [发布说明和校验文件](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.1)
 
 ![悉尼歌剧院的清晨、傍晚和夜晚](docs/assets/sydney-daylight.png)
 
@@ -16,7 +16,7 @@
 
 ## 快速开始
 
-1. 打开 [Apple 芯片版 DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.0/HelioSaver-0.1.0-arm64.dmg)，把 **HelioSaver.app** 拖入「应用程序」并打开。只有源码时，可按下面的[打包步骤](#从源码打包)生成应用。
+1. 打开 [Apple 芯片版 DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.1/HelioSaver-0.1.1-arm64.dmg)，把 **HelioSaver.app** 拖入「应用程序」并打开。只有源码时，可按下面的[打包步骤](#从源码打包)生成应用。
 2. 点「选择 HEIC」或把文件拖入窗口。也可以从「示例壁纸」选择悉尼歌剧院、雷峰塔或卢浮宫。点击缩略图只会改变预览，导出时保留整份 HEIC。
 3. 输入屏保名称，确认输出位置，点「生成屏保」。默认保存到 `~/Downloads/HelioSaver/`。动态壁纸会在本机计算日照时间表。
 4. 完成后点「打开安装程序」，或在访达中双击生成的 `.saver`。安装后到**系统设置 → 屏幕保护程序**选择并预览。多屏同显时可打开「在所有空间中显示」。[Apple 设置说明](https://support.apple.com/zh-cn/guide/mac-help/mchlp1227/15.0/mac/15.0)
@@ -32,7 +32,7 @@ make dmg
 ```
 
 - `build/HelioSaver.app` 是可独立运行的图形应用。只构建应用可用 `make app`，也可以双击 [HelioSaver.command](HelioSaver.command) 构建并打开。
-- `dist/` 包含磁盘映像和 SHA-256 校验文件。文件名标明版本和构建架构，例如 `HelioSaver-0.1.0-arm64.dmg`。应用和导出的屏保均以 macOS 13 为最低目标，已在 macOS 15.7.7 的 Apple 芯片 Mac 上测试。
+- `dist/` 包含磁盘映像和 SHA-256 校验文件。文件名标明版本和构建架构，例如 `HelioSaver-0.1.1-arm64.dmg`。应用和导出的屏保均以 macOS 13 为最低目标，已在 macOS 15.7.7 的 Apple 芯片 Mac 上测试。
 - 安装应用后，导出屏保无需项目源码、Python 或 Xcode。默认构建使用本地临时签名，未做 Developer ID 签名或 Apple 公证。其他 Mac 打开下载的应用时可能出现安全提示。
 
 ## 运行示例
@@ -59,14 +59,14 @@ open "build/savers/Sydney Harbour.saver"
 | 输入文件 | 生成效果 |
 | --- | --- |
 | 单张静态 HEIC | 等比例铺满屏幕，安装包不含定位程序 |
-| 含 3 幅或 5 幅画面，且 macOS 能识别其太阳位置规则的 HEIC | 可选当前位置日照、杭州日照、自定时间或固定画面 |
+| 含 3 幅或 5 幅画面及有效日照数据的 HEIC | 可选当前位置日照、杭州日照、自定时间或固定画面 |
 | 仅含浅色和深色两幅图、仅按时钟切换或画面数量不符 | 暂不支持，工具会停止生成 |
 
 日照模式根据 HEIC 中记录的太阳位置选择画面。以 2026 年 12 月 15 日的杭州为例，悉尼港在 17:09 进入暮色，17:47 切换为夜景。日期和地点变化时，面板中的切换时间也会随之调整。
 
 <img src="docs/assets/sydney-options-zh.png" width="604" alt="悉尼港屏保设置，列出从清晨到夜晚的五幅画面及其在杭州的切换时间">
 
-- **随日照切换 · 当前位置**　打开「选项」，点「允许定位」。没有可用的本地时间表时，默认采用杭州日照。如需和桌面同步，两边选用同一份动态 HEIC。定位刷新时间不同，切换时刻可能略有差异。
+- **随日照切换 · 当前位置**　打开「选项」，点「允许定位」。没有可用的本地时间表时，默认采用杭州日照。使用同一份 HEIC 时，屏保和桌面的切换时刻仍可能有差异，高纬度地区也可能显示不同画面。
 - **随日照切换 · 杭州**　固定按杭州的太阳位置切换，无需请求 Mac 定位。
 - **自定切换时间**　按本地时间为每幅画面设置一个递增的开始时刻。例如三幅图设为 `06:00`、`08:00`、`18:00`，夜景将持续到次日 06:00。
 - **固定显示**　所有显示器全天使用选中的一幅画面。
@@ -77,7 +77,7 @@ open "build/savers/Sydney Harbour.saver"
 
 **隐私。** 获得授权后，定位程序通过 Core Location 获取位置，在本机计算切换时间并退出。`~/Library/Application Support/local.heliosaver.<id>/Sunlight.plist` 保存切换时刻、画面编号和更新状态，不写入经纬度。安装包中包含完整 HEIC 原图及其元数据。分享项目时可直接使用自带示例，避免公开私人照片。
 
-**兼容性。** 日照模式依赖 macOS 的非公开框架 `DynamicDesktop`，系统更新可能改变接口。每份动态屏保内置从生成当年起六个自然年的杭州备用时间表。静态屏保通过 ImageIO 和 ScreenSaver 工作，无需日照框架。[查看架构与回退规则](docs/architecture.md)
+**日照与升级。** 从 v0.1.1 起，HelioSaver 在本机计算太阳位置。每份动态屏保都内置六个自然年的杭州备用时间表。原有屏保要使用新算法，请用新版重新生成并安装。[查看架构与回退规则](docs/architecture.md)
 
 **卸载。** 先切换到其他屏保，退出系统设置，再删除 `~/Library/Screen Savers/` 下对应的 `.saver`。如需清理时间表，可一并删除对应的数据目录。删除下载目录里的安装包不会影响已安装的屏保。
 

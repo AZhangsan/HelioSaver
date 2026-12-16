@@ -90,7 +90,7 @@ static BOOL HSValidTimes(NSArray *times) {
 }
 
 - (HSDaylight *)sun {
-    if (!self.daylight) self.daylight = [[HSDaylight alloc] initWithBundle:[self.class saverBundle] systemEngine:YES];
+    if (!self.daylight) self.daylight = [[HSDaylight alloc] initWithBundle:[self.class saverBundle] liveEngine:YES];
     return self.daylight;
 }
 
@@ -328,7 +328,7 @@ static BOOL HSValidTimes(NSArray *times) {
         else if ([self.nearby.state isEqual:@"denied"]) self.message.stringValue = HSText(self.strings, @"denied");
         else self.message.stringValue = HSText(self.strings, @"unavailable");
     } else if (changes) {
-        NSString *source = self.sun.source == HSDaylightSystem ? HSText(self.strings, @"system") : HSText(self.strings, @"cache");
+        NSString *source = self.sun.source == HSDaylightLive ? HSText(self.strings, @"live") : HSText(self.strings, @"cache");
         self.message.stringValue = [NSString stringWithFormat:HSText(self.strings, @"hangzhou"),
             (long)day.month, (long)day.day, source];
     } else {

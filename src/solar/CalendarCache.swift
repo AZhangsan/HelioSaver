@@ -1,10 +1,10 @@
 import Foundation
 
-// 系统框架无法加载时仍可按日照切换。缓存只含每天各切换点的秒数。
+// 记录每日初始画面和每次切换的秒数，供屏保离线使用。
 @main enum CacheBuilder {
     static func main() throws {
         let args = CommandLine.arguments
-        guard let sun = SolarEngine(url: URL(fileURLWithPath: args[1])) else {
+        guard args.count == 3, let sun = SolarEngine(url: URL(fileURLWithPath: args[1])) else {
             fputs("无法读取日照信息。请选择日照壁纸。 Select a solar HEIC.\n", stderr); exit(2)
         }
         var calendar = Calendar(identifier: .gregorian)
