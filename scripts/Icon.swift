@@ -40,10 +40,15 @@ func render(_ size: Int) -> Data {
     return rep.representation(using: .png, properties: [:])!
 }
 
-let dir = URL(fileURLWithPath: CommandLine.arguments[1])
-for size in [16, 32, 128, 256, 512] {
-    for scale in 1...2 {
-        let name = "icon_\(size)x\(size)" + (scale == 2 ? "@2x" : "") + ".png"
-        try render(size * scale).write(to: dir.appendingPathComponent(name))
+@main
+enum DrawIcon {
+    @MainActor static func main() throws {
+        let dir = URL(fileURLWithPath: CommandLine.arguments[1])
+        for size in [16, 32, 128, 256, 512] {
+            for scale in 1...2 {
+                let name = "icon_\(size)x\(size)" + (scale == 2 ? "@2x" : "") + ".png"
+                try render(size * scale).write(to: dir.appendingPathComponent(name))
+            }
+        }
     }
 }

@@ -99,6 +99,22 @@ class GeneratorTests(unittest.TestCase):
         self.export("Not solar", self.images / "frame 3.HEIC")
         self.assertFalse(list(self.output.iterdir()))
 
+    def test_macos_15_arm64_build(self):
+        contents = APP / "Contents"
+        kit = contents / "Resources/Kit"
+        for path in (contents / "Info.plist", kit / "SaverInfo.plist", kit / "LocationInfo.plist"):
+            with self.subTest(plist=path.name):
+                info = plistlib.loads(path.read_bytes())
+                self.assertEqual(info["LSMinimumSystemVersion"], "15.0")
+
+        for binary in (EXEC, contents / "Helpers/HelioCalendar", kit / "HelioLocation",
+                       kit / "SaverEntry", kit / "libHelioRenderer.dylib", kit / "libHelioSolar.dylib"):
+            with self.subTest(component=binary.name):
+                archs = subprocess.check_output(["lipo", "-archs", binary], text=True)
+                self.assertEqual(archs.split(), ["arm64"])
+                build = subprocess.check_output(["xcrun", "vtool", "-show-build", binary], text=True)
+                self.assertRegex(build, r"(?m)^\s*minos\s+15\.0(?:\.0)?$")
+
     def test_portable_solar_dependencies(self):
         paths = ["Helpers/HelioCalendar", "Resources/Kit/libHelioSolar.dylib",
                  "Resources/Kit/HelioLocation", "MacOS/HelioSaver"]
@@ -133,12 +149,15 @@ class GeneratorTests(unittest.TestCase):
     def test_language_keys_match(self):
         def keys(file):
             return re.findall(r'^"([^"]+)" = ', file.read_text(), re.MULTILINE)
-        for english in ROOT.glob("src/*/Resources/en.lproj/*.strings"):
+        resources = [file for module in ("MacApp", "ScreenSaver", "LocationHelper")
+                     for file in (ROOT / module).glob("Resources/en.lproj/*.strings")]
+        self.assertEqual(len(resources), 4)
+        for english in resources:
             chinese = english.parent.parent / "zh-Hans.lproj" / english.name
             self.assertTrue(keys(english))
             self.assertEqual(sorted(keys(english)), sorted(keys(chinese)))
-        saver = ROOT / "src/saver"
-        used = re.findall(r'HSText\([^,]+, @"([^"]+)"\)', (saver / "Dynamic.m").read_text())
+        saver = ROOT / "ScreenSaver"
+        used = re.findall(r'text\("([^"]+)"\)', (saver / "OptionsView.swift").read_text())
         self.assertEqual(set(used), set(keys(saver / "Resources/en.lproj/Localizable.strings")))
 
 

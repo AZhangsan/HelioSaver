@@ -1,0 +1,1302 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		7CAD4F24BE8243CCAD9F57D3 /* Package DMG */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 9202E63EA454C5C6FED9486A /* Build configuration list for Package DMG */;
+			buildPhases = (
+				3ED24CEAAD5AA7E34133F5FB /* Create and verify disk image */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A9EE0EC146C38A6EA863FEE1 /* HelioSaver */,
+				7C3052709C513D57D267EC83 /* DMGLayout */,
+			);
+			name = "Package DMG";
+			productName = "Package DMG";
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		55DC902E88590B26217C728F /* Solar.swift in Sources */ = { isa = PBXBuildFile; fileRef = F70C6D7DAF76E42710B43F43 /* Solar.swift */; };
+		919EFC8B063735A2E49A389A /* Solar.swift in Sources */ = { isa = PBXBuildFile; fileRef = F70C6D7DAF76E42710B43F43 /* Solar.swift */; };
+		F19561916F7346634DF2E201 /* CalendarCache.swift in Sources */ = { isa = PBXBuildFile; fileRef = 12C4B92A37CDCAE7C95A5F19 /* CalendarCache.swift */; };
+		D4F0F45EAC0E97E9813B34A0 /* StandardError.swift in Sources */ = { isa = PBXBuildFile; fileRef = C10995DAEE7E7B4DB4553B08 /* StandardError.swift */; };
+		84DD1C7F17E3390BAD7B53FC /* Solar.swift in Sources */ = { isa = PBXBuildFile; fileRef = F70C6D7DAF76E42710B43F43 /* Solar.swift */; };
+		677A4CD5522EB636AF1FB6BB /* LocationSchedule.swift in Sources */ = { isa = PBXBuildFile; fileRef = A6991DAB781139A86B0A95C8 /* LocationSchedule.swift */; };
+		5815F04EF60FB43140F0935D /* LocationHelper.swift in Sources */ = { isa = PBXBuildFile; fileRef = EE02F9C186274CB7A261614F /* LocationHelper.swift */; };
+		5BCEE2B0442428E8C2BC92F9 /* LocalDaylight.swift in Sources */ = { isa = PBXBuildFile; fileRef = 79150FA3433C4E39927D7D4B /* LocalDaylight.swift */; };
+		C053E721D0447EE208A37B2E /* OptionsView.swift in Sources */ = { isa = PBXBuildFile; fileRef = 8F1E4C999FE5040C8961C68F /* OptionsView.swift */; };
+		12DC20AA5445E0F07D05ADBF /* SaverImage.swift in Sources */ = { isa = PBXBuildFile; fileRef = EAD49B59D403D5F98E95249E /* SaverImage.swift */; };
+		6FD3365E58529501D51D3F9A /* SaverPreferences.swift in Sources */ = { isa = PBXBuildFile; fileRef = B2A8D971E9EDEC30FDB3D83D /* SaverPreferences.swift */; };
+		00ACCC3ABB98A11788CCEBE0 /* SaverView.swift in Sources */ = { isa = PBXBuildFile; fileRef = 1E2AEB12F588761488439263 /* SaverView.swift */; };
+		8F238BA2BF23FEFDEE4E597C /* HSDaylight.m in Sources */ = { isa = PBXBuildFile; fileRef = 50F52FC8230B1A732C46673E /* HSDaylight.m */; };
+		B9EA0E1A6DB9DEE6CCA22E5F /* LocationSchedule.swift in Sources */ = { isa = PBXBuildFile; fileRef = A6991DAB781139A86B0A95C8 /* LocationSchedule.swift */; };
+		ED119CA371F0702F4D31FF5B /* Entry.m in Sources */ = { isa = PBXBuildFile; fileRef = FAA8289A16D735C2065D06E1 /* Entry.m */; };
+		D2810C2D632564A6115C3779 /* Icon.swift in Sources */ = { isa = PBXBuildFile; fileRef = 91E2621F4C57CC1A4FF941CB /* Icon.swift */; };
+		2E8EB0B95B22821EFED63669 /* Landscape.m in Sources */ = { isa = PBXBuildFile; fileRef = 2C1E667B8744EA2B32E7C0F8 /* Landscape.m */; };
+		52D211921B457FD73FB99ABB /* FinderLayout.m in Sources */ = { isa = PBXBuildFile; fileRef = 18498F5B5ED0A88D87930AAC /* FinderLayout.m */; };
+		0E05429E933877F0B5846624 /* HelioApp.swift in Sources */ = { isa = PBXBuildFile; fileRef = ED6024CE63A89939027911AE /* HelioApp.swift */; };
+		DC063FB814B0A50FA0F59FF9 /* Main.swift in Sources */ = { isa = PBXBuildFile; fileRef = CAB245FAC94F969EFD3BC437 /* Main.swift */; };
+		CED0DD781981238322612769 /* URL+Display.swift in Sources */ = { isa = PBXBuildFile; fileRef = 3C238E646E23161176A2B284 /* URL+Display.swift */; };
+		B9F9FD32EFB8975821E861DF /* Preview.swift in Sources */ = { isa = PBXBuildFile; fileRef = D0D4A0FAFB46907103F93237 /* Preview.swift */; };
+		CEEE0F6A2195C6F92D756D04 /* Wallpaper.swift in Sources */ = { isa = PBXBuildFile; fileRef = 9DB69C6B2ACA836C2323A442 /* Wallpaper.swift */; };
+		E1B3C8EE25AA6C7DC8DF6034 /* Generator.swift in Sources */ = { isa = PBXBuildFile; fileRef = 119575BF335F39AABAE38281 /* Generator.swift */; };
+		2DEB06C76054DF9AE8663953 /* BundleMetadata.swift in Sources */ = { isa = PBXBuildFile; fileRef = 4638A0305498E638C92DB55E /* BundleMetadata.swift */; };
+		C2652C77701FD12090DF1121 /* FilePanels.swift in Sources */ = { isa = PBXBuildFile; fileRef = 709B1E25F57D8FAFE2CAEDBD /* FilePanels.swift */; };
+		BAF96EA02B17FA33C275F6AC /* ToolRunner.swift in Sources */ = { isa = PBXBuildFile; fileRef = 8F07A71E2340EF981510F079 /* ToolRunner.swift */; };
+		9E3BDA691327E222926727E8 /* Localization.swift in Sources */ = { isa = PBXBuildFile; fileRef = B3AE2DBD93A7B2AFF430963F /* Localization.swift */; };
+		6E456EAB2166B7F9D42C092C /* StandardError.swift in Sources */ = { isa = PBXBuildFile; fileRef = C10995DAEE7E7B4DB4553B08 /* StandardError.swift */; };
+		28FDA6E3B275751ED9A971D2 /* ExportModel.swift in Sources */ = { isa = PBXBuildFile; fileRef = 663FC1945F89DDCECDE4EF40 /* ExportModel.swift */; };
+		72E3FCD13C5167D548EE5130 /* ExportFooter.swift in Sources */ = { isa = PBXBuildFile; fileRef = 5863014D754EFA68879601FD /* ExportFooter.swift */; };
+		38F3B00D7B6F0332C2788EE7 /* ExportSettings.swift in Sources */ = { isa = PBXBuildFile; fileRef = 5D039B79CD86525E99AA70DC /* ExportSettings.swift */; };
+		02974A99B7D34C75E07788C5 /* ExportView.swift in Sources */ = { isa = PBXBuildFile; fileRef = 07822884501D7BE7AD95F57F /* ExportView.swift */; };
+		3839C8AE3913A07E41A88D3C /* PreviewArea.swift in Sources */ = { isa = PBXBuildFile; fileRef = 6088418359527AF2DAE3F518 /* PreviewArea.swift */; };
+		C1913A054CD2A22E9625F1E3 /* HelioSaverTests.swift in Sources */ = { isa = PBXBuildFile; fileRef = 63B940F1CD7CD339E2414C19 /* HelioSaverTests.swift */; };
+		B69945255025FC7B61F17CBE /* LocationSchedule.swift in Sources */ = { isa = PBXBuildFile; fileRef = A6991DAB781139A86B0A95C8 /* LocationSchedule.swift */; };
+		35BE0F376D8098C78C00E647 /* SaverPreferences.swift in Sources */ = { isa = PBXBuildFile; fileRef = B2A8D971E9EDEC30FDB3D83D /* SaverPreferences.swift */; };
+		182C363B627E0DA5A89FA7BF /* Solar.swift in Sources */ = { isa = PBXBuildFile; fileRef = F70C6D7DAF76E42710B43F43 /* Solar.swift */; };
+		21697B5457BC0498B9E6FECD /* Sydney-Opera-House.heic in Resources */ = { isa = PBXBuildFile; fileRef = 0081545AC0BB668B454CD97D /* Sydney-Opera-House.heic */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4850344C1E3A95798C141FF7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DBB63AD36D19009B2F6D9955 /* HelioSolar */;
+			remoteInfo = HelioSolar;
+		};
+		BCA4A01071C2900304178C36 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 28377CA328BCCFC7D2687D49 /* HelioCalendar */;
+			remoteInfo = HelioCalendar;
+		};
+		3BD2C4E12177FAA0A15B3EE6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A385534336ABF821B2280AA /* HelioLocation */;
+			remoteInfo = HelioLocation;
+		};
+		10FBF9BB67BAC40CD985543C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 94AF8DFB5A6C1AF3146332A7 /* HelioRenderer */;
+			remoteInfo = HelioRenderer;
+		};
+		B121E81EAD8DB7CAC57A63CD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1AFAE167BEB6832DC8A47163 /* SaverEntry */;
+			remoteInfo = SaverEntry;
+		};
+		9F076DA522247C5E18678751 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EAB0F6E06244709A543928BC /* DrawIcon */;
+			remoteInfo = DrawIcon;
+		};
+		E4F7A2A30B07D4A89D6A055C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 427928A7C6662027CF3F0E0F /* HelioSaver */;
+			remoteInfo = HelioSaver;
+		};
+		ECB67EC0650C3698F89F8D16 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = ECEC6B884D34373DD068DD9B /* DMGLayout */;
+			remoteInfo = DMGLayout;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		12C4B92A37CDCAE7C95A5F19 /* CalendarCache.swift */ = { isa = PBXFileReference; path = CalendarCache.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		A6991DAB781139A86B0A95C8 /* LocationSchedule.swift */ = { isa = PBXFileReference; path = LocationSchedule.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		F70C6D7DAF76E42710B43F43 /* Solar.swift */ = { isa = PBXFileReference; path = Solar.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		6CABFA8D05AD2B41079F97DE /* Info.plist */ = { isa = PBXFileReference; path = Info.plist; lastKnownFileType = text.plist.xml; sourceTree = "<group>"; };
+		EE02F9C186274CB7A261614F /* LocationHelper.swift */ = { isa = PBXFileReference; path = LocationHelper.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		53E254A6AC5FBC50CF6985E7 /* InfoPlist.strings */ = { isa = PBXFileReference; path = InfoPlist.strings; lastKnownFileType = text.plist.strings; sourceTree = "<group>"; };
+		3B697291278E01E66A3E2D85 /* Localizable.strings */ = { isa = PBXFileReference; path = Localizable.strings; lastKnownFileType = text.plist.strings; sourceTree = "<group>"; };
+		18EA64E7B399A6559EB25955 /* InfoPlist.strings */ = { isa = PBXFileReference; path = InfoPlist.strings; lastKnownFileType = text.plist.strings; sourceTree = "<group>"; };
+		B51E45479D430B6C75DBC24C /* Localizable.strings */ = { isa = PBXFileReference; path = Localizable.strings; lastKnownFileType = text.plist.strings; sourceTree = "<group>"; };
+		ED6024CE63A89939027911AE /* HelioApp.swift */ = { isa = PBXFileReference; path = HelioApp.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		CAB245FAC94F969EFD3BC437 /* Main.swift */ = { isa = PBXFileReference; path = Main.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		3C238E646E23161176A2B284 /* URL+Display.swift */ = { isa = PBXFileReference; path = "URL+Display.swift"; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		C0C3706133FBAEBACA8C49AE /* Info.plist */ = { isa = PBXFileReference; path = Info.plist; lastKnownFileType = text.plist.xml; sourceTree = "<group>"; };
+		D0D4A0FAFB46907103F93237 /* Preview.swift */ = { isa = PBXFileReference; path = Preview.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		9DB69C6B2ACA836C2323A442 /* Wallpaper.swift */ = { isa = PBXFileReference; path = Wallpaper.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		3F298D698DE6321A140F3C0E /* Localizable.strings */ = { isa = PBXFileReference; path = Localizable.strings; lastKnownFileType = text.plist.strings; sourceTree = "<group>"; };
+		EC3D6EFCC1D1A816F6D6F6BF /* Localizable.strings */ = { isa = PBXFileReference; path = Localizable.strings; lastKnownFileType = text.plist.strings; sourceTree = "<group>"; };
+		119575BF335F39AABAE38281 /* Generator.swift */ = { isa = PBXFileReference; path = Generator.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		4638A0305498E638C92DB55E /* BundleMetadata.swift */ = { isa = PBXFileReference; path = BundleMetadata.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		709B1E25F57D8FAFE2CAEDBD /* FilePanels.swift */ = { isa = PBXFileReference; path = FilePanels.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		8F07A71E2340EF981510F079 /* ToolRunner.swift */ = { isa = PBXFileReference; path = ToolRunner.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		63B940F1CD7CD339E2414C19 /* HelioSaverTests.swift */ = { isa = PBXFileReference; path = HelioSaverTests.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		B3AE2DBD93A7B2AFF430963F /* Localization.swift */ = { isa = PBXFileReference; path = Localization.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		C10995DAEE7E7B4DB4553B08 /* StandardError.swift */ = { isa = PBXFileReference; path = StandardError.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		663FC1945F89DDCECDE4EF40 /* ExportModel.swift */ = { isa = PBXFileReference; path = ExportModel.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		5863014D754EFA68879601FD /* ExportFooter.swift */ = { isa = PBXFileReference; path = ExportFooter.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		5D039B79CD86525E99AA70DC /* ExportSettings.swift */ = { isa = PBXFileReference; path = ExportSettings.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		07822884501D7BE7AD95F57F /* ExportView.swift */ = { isa = PBXFileReference; path = ExportView.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		6088418359527AF2DAE3F518 /* PreviewArea.swift */ = { isa = PBXFileReference; path = PreviewArea.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		FAA8289A16D735C2065D06E1 /* Entry.m */ = { isa = PBXFileReference; path = Entry.m; lastKnownFileType = sourcecode.c.objc; sourceTree = "<group>"; };
+		538C454356A7EC7581B40545 /* HSDaylight.h */ = { isa = PBXFileReference; path = HSDaylight.h; lastKnownFileType = sourcecode.c.h; sourceTree = "<group>"; };
+		50F52FC8230B1A732C46673E /* HSDaylight.m */ = { isa = PBXFileReference; path = HSDaylight.m; lastKnownFileType = sourcecode.c.objc; sourceTree = "<group>"; };
+		13E660E55DD0BD23526D64B8 /* Info.plist */ = { isa = PBXFileReference; path = Info.plist; lastKnownFileType = text.plist.xml; sourceTree = "<group>"; };
+		79150FA3433C4E39927D7D4B /* LocalDaylight.swift */ = { isa = PBXFileReference; path = LocalDaylight.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		8F1E4C999FE5040C8961C68F /* OptionsView.swift */ = { isa = PBXFileReference; path = OptionsView.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		0F7E0D35D509408C4939C2B2 /* Localizable.strings */ = { isa = PBXFileReference; path = Localizable.strings; lastKnownFileType = text.plist.strings; sourceTree = "<group>"; };
+		B8B88A47427D893E95E8835C /* Localizable.strings */ = { isa = PBXFileReference; path = Localizable.strings; lastKnownFileType = text.plist.strings; sourceTree = "<group>"; };
+		EAD49B59D403D5F98E95249E /* SaverImage.swift */ = { isa = PBXFileReference; path = SaverImage.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		B2A8D971E9EDEC30FDB3D83D /* SaverPreferences.swift */ = { isa = PBXFileReference; path = SaverPreferences.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		1E2AEB12F588761488439263 /* SaverView.swift */ = { isa = PBXFileReference; path = SaverView.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		0A85D68E81BD7C8A99F257FD /* MakeWallpaper.swift */ = { isa = PBXFileReference; path = MakeWallpaper.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		0A080B75185FD8A9EC697267 /* Build.xcconfig */ = { isa = PBXFileReference; path = Build.xcconfig; lastKnownFileType = text.xcconfig; sourceTree = "<group>"; };
+		91E2621F4C57CC1A4FF941CB /* Icon.swift */ = { isa = PBXFileReference; path = Icon.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		18498F5B5ED0A88D87930AAC /* FinderLayout.m */ = { isa = PBXFileReference; path = FinderLayout.m; lastKnownFileType = sourcecode.c.objc; sourceTree = "<group>"; };
+		2C1E667B8744EA2B32E7C0F8 /* Landscape.m */ = { isa = PBXFileReference; path = Landscape.m; lastKnownFileType = sourcecode.c.objc; sourceTree = "<group>"; };
+		BA331769BE98A7E8358EF2F0 /* embed_kit.sh */ = { isa = PBXFileReference; path = embed_kit.sh; lastKnownFileType = text.script.sh; sourceTree = "<group>"; };
+		D0CA5CCB5E24A772BE32AB21 /* package_dmg.sh */ = { isa = PBXFileReference; path = package_dmg.sh; lastKnownFileType = text.script.sh; sourceTree = "<group>"; };
+		1670E53AA4AE49C0BEE55A21 /* xcode.sh */ = { isa = PBXFileReference; path = xcode.sh; lastKnownFileType = text.script.sh; sourceTree = "<group>"; };
+		7E068E2FD791F224A08B3176 /* Fixtures.swift */ = { isa = PBXFileReference; path = Fixtures.swift; lastKnownFileType = sourcecode.swift; sourceTree = "<group>"; };
+		8DC3CE9022751717EA4ED2C0 /* Verify.m */ = { isa = PBXFileReference; path = Verify.m; lastKnownFileType = sourcecode.c.objc; sourceTree = "<group>"; };
+		27C250B551C2418176294148 /* integration.sh */ = { isa = PBXFileReference; path = integration.sh; lastKnownFileType = text.script.sh; sourceTree = "<group>"; };
+		F19C58888612102D1A91EAE2 /* test_builder.py */ = { isa = PBXFileReference; path = test_builder.py; lastKnownFileType = text.script.python; sourceTree = "<group>"; };
+		AA4ACA445B3FBAF47CDE31AC /* README.md */ = { isa = PBXFileReference; path = README.md; lastKnownFileType = net.daringfireball.markdown; sourceTree = "<group>"; };
+		046C924E56512D76C69AFBFA /* README.zh-CN.md */ = { isa = PBXFileReference; path = "README.zh-CN.md"; lastKnownFileType = net.daringfireball.markdown; sourceTree = "<group>"; };
+		125515265BFFEFFDF7E04271 /* Makefile */ = { isa = PBXFileReference; path = Makefile; lastKnownFileType = text; sourceTree = "<group>"; };
+		BCB338BF6A2FB49A0486CA60 /* LICENSE */ = { isa = PBXFileReference; path = LICENSE; lastKnownFileType = text; sourceTree = "<group>"; };
+		CF9E4ABE7F46FDD6CEBFD140 /* Leifeng-Pagoda.heic */ = { isa = PBXFileReference; path = "Leifeng-Pagoda.heic"; lastKnownFileType = image.heic; sourceTree = "<group>"; };
+		0081545AC0BB668B454CD97D /* Sydney-Opera-House.heic */ = { isa = PBXFileReference; path = "Sydney-Opera-House.heic"; lastKnownFileType = image.heic; sourceTree = "<group>"; };
+		DE8403C97001692CD6443C15 /* Louvre-Pyramid.heic */ = { isa = PBXFileReference; path = "Louvre-Pyramid.heic"; lastKnownFileType = image.heic; sourceTree = "<group>"; };
+		4289BA2EA297EF4878B3D982 /* libHelioSolar.dylib */ = { isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libHelioSolar.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E6DBCEEF868D28DEBA50C3C /* HelioCalendar */ = { isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = HelioCalendar; sourceTree = BUILT_PRODUCTS_DIR; };
+		6073561F29C693240CD5A43A /* HelioLocation */ = { isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = HelioLocation; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A814F773CBBF334BAFF02E5 /* libHelioRenderer.dylib */ = { isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libHelioRenderer.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3922E8F1932C58C48BC193E /* SaverEntry.bundle */ = { isa = PBXFileReference; explicitFileType = "wrapper.plug-in"; includeInIndex = 0; path = SaverEntry.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		1E0DD6A5F452BE4C409D1482 /* DrawIcon */ = { isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = DrawIcon; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C0B41A3751AA65E0D22D591 /* DMGLayout */ = { isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = DMGLayout; sourceTree = BUILT_PRODUCTS_DIR; };
+		0AC809E96630798DE6531910 /* HelioSaver.app */ = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HelioSaver.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D028767F429C51D32CF29DFA /* HelioSaverTests.xctest */ = { isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HelioSaverTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A15EDDB9E3F17962E59A940F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		244C150C701758BE064784AA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		64CE7697944E393BC81B04BE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		018F9D2323CD1CC2C02FA8E1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2AE6484932E8B8DFDA09E62C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A5664F49A5472D7EE27FF80 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0D8A3EF03E8829D1C5A0FBFA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		230F2376A2B7C61A87FF5BD8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		08AD87479AE104DB8BB36851 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		61411C7E2B4C94D4C9619324 /* en.lproj */ = {
+			isa = PBXGroup;
+			path = en.lproj;
+			children = (
+				53E254A6AC5FBC50CF6985E7 /* InfoPlist.strings */,
+				3B697291278E01E66A3E2D85 /* Localizable.strings */,
+			);
+			sourceTree = "<group>";
+		};
+		A97C97C06A0C7316E0B37D19 /* zh-Hans.lproj */ = {
+			isa = PBXGroup;
+			path = "zh-Hans.lproj";
+			children = (
+				18EA64E7B399A6559EB25955 /* InfoPlist.strings */,
+				B51E45479D430B6C75DBC24C /* Localizable.strings */,
+			);
+			sourceTree = "<group>";
+		};
+		5F03ADB7B2DEFAB26DD50F30 /* en.lproj */ = {
+			isa = PBXGroup;
+			path = en.lproj;
+			children = (
+				3F298D698DE6321A140F3C0E /* Localizable.strings */,
+			);
+			sourceTree = "<group>";
+		};
+		09FEEDB789880A900AEC39CC /* zh-Hans.lproj */ = {
+			isa = PBXGroup;
+			path = "zh-Hans.lproj";
+			children = (
+				EC3D6EFCC1D1A816F6D6F6BF /* Localizable.strings */,
+			);
+			sourceTree = "<group>";
+		};
+		044215F35BD82F83FEB061E0 /* en.lproj */ = {
+			isa = PBXGroup;
+			path = en.lproj;
+			children = (
+				0F7E0D35D509408C4939C2B2 /* Localizable.strings */,
+			);
+			sourceTree = "<group>";
+		};
+		3027F29E23EB9053334D742C /* zh-Hans.lproj */ = {
+			isa = PBXGroup;
+			path = "zh-Hans.lproj";
+			children = (
+				B8B88A47427D893E95E8835C /* Localizable.strings */,
+			);
+			sourceTree = "<group>";
+		};
+		2916F761C52BA70C1D80A601 /* Resources */ = {
+			isa = PBXGroup;
+			path = Resources;
+			children = (
+				61411C7E2B4C94D4C9619324 /* en.lproj */,
+				A97C97C06A0C7316E0B37D19 /* zh-Hans.lproj */,
+			);
+			sourceTree = "<group>";
+		};
+		43C6186FFDBE339266F0138D /* App */ = {
+			isa = PBXGroup;
+			path = App;
+			children = (
+				ED6024CE63A89939027911AE /* HelioApp.swift */,
+				CAB245FAC94F969EFD3BC437 /* Main.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		08C970ACA963DF95BA26908F /* Extensions */ = {
+			isa = PBXGroup;
+			path = Extensions;
+			children = (
+				3C238E646E23161176A2B284 /* URL+Display.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		6FE5B52EB21D9075BCC38910 /* Models */ = {
+			isa = PBXGroup;
+			path = Models;
+			children = (
+				D0D4A0FAFB46907103F93237 /* Preview.swift */,
+				9DB69C6B2ACA836C2323A442 /* Wallpaper.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		803B1CF211EB13DB11912F71 /* Resources */ = {
+			isa = PBXGroup;
+			path = Resources;
+			children = (
+				5F03ADB7B2DEFAB26DD50F30 /* en.lproj */,
+				09FEEDB789880A900AEC39CC /* zh-Hans.lproj */,
+			);
+			sourceTree = "<group>";
+		};
+		EA755F6009A011E8E338ACDE /* Services */ = {
+			isa = PBXGroup;
+			path = Services;
+			children = (
+				119575BF335F39AABAE38281 /* Generator.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		E323BAB3477B27EFAA4837A4 /* Storage */ = {
+			isa = PBXGroup;
+			path = Storage;
+			children = (
+				4638A0305498E638C92DB55E /* BundleMetadata.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		C143EECEA844CD1C208FF0FF /* System */ = {
+			isa = PBXGroup;
+			path = System;
+			children = (
+				709B1E25F57D8FAFE2CAEDBD /* FilePanels.swift */,
+				8F07A71E2340EF981510F079 /* ToolRunner.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		B2C20058D587486D8409BC90 /* Tests */ = {
+			isa = PBXGroup;
+			path = Tests;
+			children = (
+				63B940F1CD7CD339E2414C19 /* HelioSaverTests.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		BD22EE8DB596FE585C755C59 /* Utils */ = {
+			isa = PBXGroup;
+			path = Utils;
+			children = (
+				B3AE2DBD93A7B2AFF430963F /* Localization.swift */,
+				C10995DAEE7E7B4DB4553B08 /* StandardError.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		DA00BFE435B45907DCF643AE /* ViewModels */ = {
+			isa = PBXGroup;
+			path = ViewModels;
+			children = (
+				663FC1945F89DDCECDE4EF40 /* ExportModel.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		4AD67296A2AF2EE0256392DA /* Views */ = {
+			isa = PBXGroup;
+			path = Views;
+			children = (
+				5863014D754EFA68879601FD /* ExportFooter.swift */,
+				5D039B79CD86525E99AA70DC /* ExportSettings.swift */,
+				07822884501D7BE7AD95F57F /* ExportView.swift */,
+				6088418359527AF2DAE3F518 /* PreviewArea.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		B7337F3ADA5EC8EF63200C7F /* Resources */ = {
+			isa = PBXGroup;
+			path = Resources;
+			children = (
+				044215F35BD82F83FEB061E0 /* en.lproj */,
+				3027F29E23EB9053334D742C /* zh-Hans.lproj */,
+			);
+			sourceTree = "<group>";
+		};
+		B8DA8A48E112A98AC7003563 /* dmg */ = {
+			isa = PBXGroup;
+			path = dmg;
+			children = (
+				18498F5B5ED0A88D87930AAC /* FinderLayout.m */,
+				2C1E667B8744EA2B32E7C0F8 /* Landscape.m */,
+			);
+			sourceTree = "<group>";
+		};
+		410188F9DC6E499FEC68BCF6 /* Core */ = {
+			isa = PBXGroup;
+			path = Core;
+			children = (
+				12C4B92A37CDCAE7C95A5F19 /* CalendarCache.swift */,
+				A6991DAB781139A86B0A95C8 /* LocationSchedule.swift */,
+				F70C6D7DAF76E42710B43F43 /* Solar.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		6AC6404EFDBA44C5D6974888 /* LocationHelper */ = {
+			isa = PBXGroup;
+			path = LocationHelper;
+			children = (
+				6CABFA8D05AD2B41079F97DE /* Info.plist */,
+				EE02F9C186274CB7A261614F /* LocationHelper.swift */,
+				2916F761C52BA70C1D80A601 /* Resources */,
+			);
+			sourceTree = "<group>";
+		};
+		80CE298D1DDAF9B619EAF887 /* MacApp */ = {
+			isa = PBXGroup;
+			path = MacApp;
+			children = (
+				C0C3706133FBAEBACA8C49AE /* Info.plist */,
+				43C6186FFDBE339266F0138D /* App */,
+				08C970ACA963DF95BA26908F /* Extensions */,
+				6FE5B52EB21D9075BCC38910 /* Models */,
+				803B1CF211EB13DB11912F71 /* Resources */,
+				EA755F6009A011E8E338ACDE /* Services */,
+				E323BAB3477B27EFAA4837A4 /* Storage */,
+				C143EECEA844CD1C208FF0FF /* System */,
+				B2C20058D587486D8409BC90 /* Tests */,
+				BD22EE8DB596FE585C755C59 /* Utils */,
+				DA00BFE435B45907DCF643AE /* ViewModels */,
+				4AD67296A2AF2EE0256392DA /* Views */,
+			);
+			sourceTree = "<group>";
+		};
+		3F79D22B15C4E31B7AD0A2CE /* ScreenSaver */ = {
+			isa = PBXGroup;
+			path = ScreenSaver;
+			children = (
+				FAA8289A16D735C2065D06E1 /* Entry.m */,
+				538C454356A7EC7581B40545 /* HSDaylight.h */,
+				50F52FC8230B1A732C46673E /* HSDaylight.m */,
+				13E660E55DD0BD23526D64B8 /* Info.plist */,
+				79150FA3433C4E39927D7D4B /* LocalDaylight.swift */,
+				8F1E4C999FE5040C8961C68F /* OptionsView.swift */,
+				EAD49B59D403D5F98E95249E /* SaverImage.swift */,
+				B2A8D971E9EDEC30FDB3D83D /* SaverPreferences.swift */,
+				1E2AEB12F588761488439263 /* SaverView.swift */,
+				B7337F3ADA5EC8EF63200C7F /* Resources */,
+			);
+			sourceTree = "<group>";
+		};
+		8B12D1F076E2A10966E4FCD4 /* examples */ = {
+			isa = PBXGroup;
+			path = examples;
+			children = (
+				0A85D68E81BD7C8A99F257FD /* MakeWallpaper.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		B293F2A4508E5EA7D2629486 /* scripts */ = {
+			isa = PBXGroup;
+			path = scripts;
+			children = (
+				0A080B75185FD8A9EC697267 /* Build.xcconfig */,
+				91E2621F4C57CC1A4FF941CB /* Icon.swift */,
+				BA331769BE98A7E8358EF2F0 /* embed_kit.sh */,
+				D0CA5CCB5E24A772BE32AB21 /* package_dmg.sh */,
+				1670E53AA4AE49C0BEE55A21 /* xcode.sh */,
+				B8DA8A48E112A98AC7003563 /* dmg */,
+			);
+			sourceTree = "<group>";
+		};
+		EEFE21A1443933CA4DE017DA /* tests */ = {
+			isa = PBXGroup;
+			path = tests;
+			children = (
+				7E068E2FD791F224A08B3176 /* Fixtures.swift */,
+				8DC3CE9022751717EA4ED2C0 /* Verify.m */,
+				27C250B551C2418176294148 /* integration.sh */,
+				F19C58888612102D1A91EAE2 /* test_builder.py */,
+			);
+			sourceTree = "<group>";
+		};
+		F7F1427EFF659D50F5639AEA /* wallpapers */ = {
+			isa = PBXGroup;
+			path = wallpapers;
+			children = (
+				CF9E4ABE7F46FDD6CEBFD140 /* Leifeng-Pagoda.heic */,
+				0081545AC0BB668B454CD97D /* Sydney-Opera-House.heic */,
+				DE8403C97001692CD6443C15 /* Louvre-Pyramid.heic */,
+			);
+			sourceTree = "<group>";
+		};
+		FBDC4F23F93125BBEEAE800C /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			children = (
+				4289BA2EA297EF4878B3D982 /* libHelioSolar.dylib */,
+				4E6DBCEEF868D28DEBA50C3C /* HelioCalendar */,
+				6073561F29C693240CD5A43A /* HelioLocation */,
+				9A814F773CBBF334BAFF02E5 /* libHelioRenderer.dylib */,
+				C3922E8F1932C58C48BC193E /* SaverEntry.bundle */,
+				1E0DD6A5F452BE4C409D1482 /* DrawIcon */,
+				5C0B41A3751AA65E0D22D591 /* DMGLayout */,
+				0AC809E96630798DE6531910 /* HelioSaver.app */,
+				D028767F429C51D32CF29DFA /* HelioSaverTests.xctest */,
+			);
+			sourceTree = "<group>";
+		};
+		B28B7AF69320201D1CF206EB /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				AA4ACA445B3FBAF47CDE31AC /* README.md */,
+				046C924E56512D76C69AFBFA /* README.zh-CN.md */,
+				125515265BFFEFFDF7E04271 /* Makefile */,
+				BCB338BF6A2FB49A0486CA60 /* LICENSE */,
+				410188F9DC6E499FEC68BCF6 /* Core */,
+				6AC6404EFDBA44C5D6974888 /* LocationHelper */,
+				80CE298D1DDAF9B619EAF887 /* MacApp */,
+				3F79D22B15C4E31B7AD0A2CE /* ScreenSaver */,
+				8B12D1F076E2A10966E4FCD4 /* examples */,
+				B293F2A4508E5EA7D2629486 /* scripts */,
+				EEFE21A1443933CA4DE017DA /* tests */,
+				F7F1427EFF659D50F5639AEA /* wallpapers */,
+				FBDC4F23F93125BBEEAE800C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DBB63AD36D19009B2F6D9955 /* HelioSolar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9763254EBCFD8C46E26B7F9E /* Build configuration list for HelioSolar */;
+			buildPhases = (
+				AA9FB27C6ABB2B79617D01A9 /* Sources */,
+				A15EDDB9E3F17962E59A940F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HelioSolar;
+			productName = HelioSolar;
+			productType = "com.apple.product-type.library.dynamic";
+			productReference = 4289BA2EA297EF4878B3D982 /* libHelioSolar.dylib */;
+		};
+		28377CA328BCCFC7D2687D49 /* HelioCalendar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3BB5A53170A00A5111EA00EC /* Build configuration list for HelioCalendar */;
+			buildPhases = (
+				704A0797B3BCE5FCD7462CBD /* Sources */,
+				244C150C701758BE064784AA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HelioCalendar;
+			productName = HelioCalendar;
+			productType = "com.apple.product-type.tool";
+			productReference = 4E6DBCEEF868D28DEBA50C3C /* HelioCalendar */;
+		};
+		6A385534336ABF821B2280AA /* HelioLocation */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B1F8B194968FFC24B1D4674 /* Build configuration list for HelioLocation */;
+			buildPhases = (
+				18931A1FAEA0D4C37F007125 /* Sources */,
+				64CE7697944E393BC81B04BE /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HelioLocation;
+			productName = HelioLocation;
+			productType = "com.apple.product-type.tool";
+			productReference = 6073561F29C693240CD5A43A /* HelioLocation */;
+		};
+		94AF8DFB5A6C1AF3146332A7 /* HelioRenderer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5F395D22CEC485884E9B1F02 /* Build configuration list for HelioRenderer */;
+			buildPhases = (
+				4FF04ACE795B604B5EF8AE84 /* Sources */,
+				018F9D2323CD1CC2C02FA8E1 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HelioRenderer;
+			productName = HelioRenderer;
+			productType = "com.apple.product-type.library.dynamic";
+			productReference = 9A814F773CBBF334BAFF02E5 /* libHelioRenderer.dylib */;
+		};
+		1AFAE167BEB6832DC8A47163 /* SaverEntry */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 06885B8B036CA5E592A17C69 /* Build configuration list for SaverEntry */;
+			buildPhases = (
+				088BDB3FCE4B3F27C42B4783 /* Sources */,
+				2AE6484932E8B8DFDA09E62C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SaverEntry;
+			productName = SaverEntry;
+			productType = "com.apple.product-type.bundle";
+			productReference = C3922E8F1932C58C48BC193E /* SaverEntry.bundle */;
+		};
+		EAB0F6E06244709A543928BC /* DrawIcon */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB70944ED0EC4D2832AA10E0 /* Build configuration list for DrawIcon */;
+			buildPhases = (
+				48326CDD573222C1781E34DC /* Sources */,
+				7A5664F49A5472D7EE27FF80 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DrawIcon;
+			productName = DrawIcon;
+			productType = "com.apple.product-type.tool";
+			productReference = 1E0DD6A5F452BE4C409D1482 /* DrawIcon */;
+		};
+		ECEC6B884D34373DD068DD9B /* DMGLayout */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A0101040397BB3B61FAEC72 /* Build configuration list for DMGLayout */;
+			buildPhases = (
+				8450CA7C5F48CF6F6BCB2DE8 /* Sources */,
+				0D8A3EF03E8829D1C5A0FBFA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DMGLayout;
+			productName = DMGLayout;
+			productType = "com.apple.product-type.tool";
+			productReference = 5C0B41A3751AA65E0D22D591 /* DMGLayout */;
+		};
+		427928A7C6662027CF3F0E0F /* HelioSaver */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 79894BC40034DB9B77090E1C /* Build configuration list for HelioSaver */;
+			buildPhases = (
+				4FFA9602C2958365468BAE36 /* Sources */,
+				230F2376A2B7C61A87FF5BD8 /* Frameworks */,
+				50B7BD376649FF9064C447E3 /* Embed screen saver components */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				94E2C38E768F9A19665D9A6C /* HelioSolar */,
+				A5836B62DD6F79C73A6C5DC6 /* HelioCalendar */,
+				91E24EAF81DD6F9F6AC9F1B3 /* HelioLocation */,
+				54EBD478E55B0DD496943008 /* HelioRenderer */,
+				6E002DD6F646329D2DDAEACB /* SaverEntry */,
+				9103EF656CDC32659649B2EF /* DrawIcon */,
+			);
+			name = HelioSaver;
+			productName = HelioSaver;
+			productType = "com.apple.product-type.application";
+			productReference = 0AC809E96630798DE6531910 /* HelioSaver.app */;
+		};
+		C757491C533E97CA5CD2AA3B /* HelioSaverTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 40FC985645C5DF88995AEBE5 /* Build configuration list for HelioSaverTests */;
+			buildPhases = (
+				814B299B8C77E5FBCA0FE97B /* Sources */,
+				08AD87479AE104DB8BB36851 /* Frameworks */,
+				DE62A8B04B636DC703D0184E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HelioSaverTests;
+			productName = HelioSaverTests;
+			productType = "com.apple.product-type.bundle.unit-test";
+			productReference = D028767F429C51D32CF29DFA /* HelioSaverTests.xctest */;
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2630;
+			};
+			buildConfigurationList = 58BC0B3212E180EF4DCCBAEC /* Build configuration list for Project */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = B28B7AF69320201D1CF206EB /* Root */;
+			productRefGroup = FBDC4F23F93125BBEEAE800C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				427928A7C6662027CF3F0E0F /* HelioSaver */,
+				7CAD4F24BE8243CCAD9F57D3 /* Package DMG */,
+				DBB63AD36D19009B2F6D9955 /* HelioSolar */,
+				28377CA328BCCFC7D2687D49 /* HelioCalendar */,
+				6A385534336ABF821B2280AA /* HelioLocation */,
+				94AF8DFB5A6C1AF3146332A7 /* HelioRenderer */,
+				1AFAE167BEB6832DC8A47163 /* SaverEntry */,
+				EAB0F6E06244709A543928BC /* DrawIcon */,
+				ECEC6B884D34373DD068DD9B /* DMGLayout */,
+				C757491C533E97CA5CD2AA3B /* HelioSaverTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DE62A8B04B636DC703D0184E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21697B5457BC0498B9E6FECD /* Sydney-Opera-House.heic in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		50B7BD376649FF9064C447E3 /* Embed screen saver components */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			name = "Embed screen saver components";
+			shellPath = "/bin/bash";
+			shellScript = "\"$SRCROOT/scripts/embed_kit.sh\"\n";
+			showEnvVarsInLog = 0;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3ED24CEAAD5AA7E34133F5FB /* Create and verify disk image */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			name = "Create and verify disk image";
+			shellPath = "/bin/bash";
+			shellScript = "\"$SRCROOT/scripts/package_dmg.sh\" \"$BUILT_PRODUCTS_DIR\"\n";
+			showEnvVarsInLog = 0;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA9FB27C6ABB2B79617D01A9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55DC902E88590B26217C728F /* Solar.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		704A0797B3BCE5FCD7462CBD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				919EFC8B063735A2E49A389A /* Solar.swift in Sources */,
+				F19561916F7346634DF2E201 /* CalendarCache.swift in Sources */,
+				D4F0F45EAC0E97E9813B34A0 /* StandardError.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		18931A1FAEA0D4C37F007125 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				84DD1C7F17E3390BAD7B53FC /* Solar.swift in Sources */,
+				677A4CD5522EB636AF1FB6BB /* LocationSchedule.swift in Sources */,
+				5815F04EF60FB43140F0935D /* LocationHelper.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4FF04ACE795B604B5EF8AE84 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5BCEE2B0442428E8C2BC92F9 /* LocalDaylight.swift in Sources */,
+				C053E721D0447EE208A37B2E /* OptionsView.swift in Sources */,
+				12DC20AA5445E0F07D05ADBF /* SaverImage.swift in Sources */,
+				6FD3365E58529501D51D3F9A /* SaverPreferences.swift in Sources */,
+				00ACCC3ABB98A11788CCEBE0 /* SaverView.swift in Sources */,
+				8F238BA2BF23FEFDEE4E597C /* HSDaylight.m in Sources */,
+				B9EA0E1A6DB9DEE6CCA22E5F /* LocationSchedule.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		088BDB3FCE4B3F27C42B4783 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED119CA371F0702F4D31FF5B /* Entry.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		48326CDD573222C1781E34DC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D2810C2D632564A6115C3779 /* Icon.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8450CA7C5F48CF6F6BCB2DE8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2E8EB0B95B22821EFED63669 /* Landscape.m in Sources */,
+				52D211921B457FD73FB99ABB /* FinderLayout.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4FFA9602C2958365468BAE36 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E05429E933877F0B5846624 /* HelioApp.swift in Sources */,
+				DC063FB814B0A50FA0F59FF9 /* Main.swift in Sources */,
+				CED0DD781981238322612769 /* URL+Display.swift in Sources */,
+				B9F9FD32EFB8975821E861DF /* Preview.swift in Sources */,
+				CEEE0F6A2195C6F92D756D04 /* Wallpaper.swift in Sources */,
+				E1B3C8EE25AA6C7DC8DF6034 /* Generator.swift in Sources */,
+				2DEB06C76054DF9AE8663953 /* BundleMetadata.swift in Sources */,
+				C2652C77701FD12090DF1121 /* FilePanels.swift in Sources */,
+				BAF96EA02B17FA33C275F6AC /* ToolRunner.swift in Sources */,
+				9E3BDA691327E222926727E8 /* Localization.swift in Sources */,
+				6E456EAB2166B7F9D42C092C /* StandardError.swift in Sources */,
+				28FDA6E3B275751ED9A971D2 /* ExportModel.swift in Sources */,
+				72E3FCD13C5167D548EE5130 /* ExportFooter.swift in Sources */,
+				38F3B00D7B6F0332C2788EE7 /* ExportSettings.swift in Sources */,
+				02974A99B7D34C75E07788C5 /* ExportView.swift in Sources */,
+				3839C8AE3913A07E41A88D3C /* PreviewArea.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		814B299B8C77E5FBCA0FE97B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1913A054CD2A22E9625F1E3 /* HelioSaverTests.swift in Sources */,
+				B69945255025FC7B61F17CBE /* LocationSchedule.swift in Sources */,
+				35BE0F376D8098C78C00E647 /* SaverPreferences.swift in Sources */,
+				182C363B627E0DA5A89FA7BF /* Solar.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		94E2C38E768F9A19665D9A6C /* HelioSolar */ = {
+			isa = PBXTargetDependency;
+			target = DBB63AD36D19009B2F6D9955 /* HelioSolar */;
+			targetProxy = 4850344C1E3A95798C141FF7 /* PBXContainerItemProxy */;
+		};
+		A5836B62DD6F79C73A6C5DC6 /* HelioCalendar */ = {
+			isa = PBXTargetDependency;
+			target = 28377CA328BCCFC7D2687D49 /* HelioCalendar */;
+			targetProxy = BCA4A01071C2900304178C36 /* PBXContainerItemProxy */;
+		};
+		91E24EAF81DD6F9F6AC9F1B3 /* HelioLocation */ = {
+			isa = PBXTargetDependency;
+			target = 6A385534336ABF821B2280AA /* HelioLocation */;
+			targetProxy = 3BD2C4E12177FAA0A15B3EE6 /* PBXContainerItemProxy */;
+		};
+		54EBD478E55B0DD496943008 /* HelioRenderer */ = {
+			isa = PBXTargetDependency;
+			target = 94AF8DFB5A6C1AF3146332A7 /* HelioRenderer */;
+			targetProxy = 10FBF9BB67BAC40CD985543C /* PBXContainerItemProxy */;
+		};
+		6E002DD6F646329D2DDAEACB /* SaverEntry */ = {
+			isa = PBXTargetDependency;
+			target = 1AFAE167BEB6832DC8A47163 /* SaverEntry */;
+			targetProxy = B121E81EAD8DB7CAC57A63CD /* PBXContainerItemProxy */;
+		};
+		9103EF656CDC32659649B2EF /* DrawIcon */ = {
+			isa = PBXTargetDependency;
+			target = EAB0F6E06244709A543928BC /* DrawIcon */;
+			targetProxy = 9F076DA522247C5E18678751 /* PBXContainerItemProxy */;
+		};
+		A9EE0EC146C38A6EA863FEE1 /* HelioSaver */ = {
+			isa = PBXTargetDependency;
+			target = 427928A7C6662027CF3F0E0F /* HelioSaver */;
+			targetProxy = E4F7A2A30B07D4A89D6A055C /* PBXContainerItemProxy */;
+		};
+		7C3052709C513D57D267EC83 /* DMGLayout */ = {
+			isa = PBXTargetDependency;
+			target = ECEC6B884D34373DD068DD9B /* DMGLayout */;
+			targetProxy = ECB67EC0650C3698F89F8D16 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		653810318BAD1C99BB01E5B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_MODULE_NAME = "$(SOLAR_MODULE)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				EXECUTABLE_PREFIX = lib;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				DEAD_CODE_STRIPPING = NO;
+				SWIFT_INSTALL_OBJC_HEADER = NO;
+			};
+			name = Debug;
+		};
+		7DE28C9455C49D76E6824665 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_MODULE_NAME = "$(SOLAR_MODULE)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				EXECUTABLE_PREFIX = lib;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				DEAD_CODE_STRIPPING = NO;
+				SWIFT_INSTALL_OBJC_HEADER = NO;
+			};
+			name = Release;
+		};
+		EA2A15665C8F4C9A6DC3FD83 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		0CC4A5BCE1FA24386E91B52F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		87CE2D5320072131CD77D532 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		92F8AC01E1FA3612A9FF375C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		4F7393F9D044D1A06FBF5529 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_MODULE_NAME = "$(RENDERER_MODULE)";
+				SWIFT_OBJC_BRIDGING_HEADER = "ScreenSaver/HSDaylight.h";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"HSDaylight=HSDaylight_$(CURRENT_PROJECT_VERSION)",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				EXECUTABLE_PREFIX = lib;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				DEAD_CODE_STRIPPING = NO;
+				SWIFT_INSTALL_OBJC_HEADER = NO;
+			};
+			name = Debug;
+		};
+		ED8C68C92DE4A1E259E40299 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_MODULE_NAME = "$(RENDERER_MODULE)";
+				SWIFT_OBJC_BRIDGING_HEADER = "ScreenSaver/HSDaylight.h";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"HSDaylight=HSDaylight_$(CURRENT_PROJECT_VERSION)",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				EXECUTABLE_PREFIX = lib;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				DEAD_CODE_STRIPPING = NO;
+				SWIFT_INSTALL_OBJC_HEADER = NO;
+			};
+			name = Release;
+		};
+		C26B44D2543BF9111A21FB3E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.azhangsan.HelioSaver.Entry;
+				OTHER_LDFLAGS = (
+					"-framework",
+					Foundation,
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		892D0700430ED198313248C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.azhangsan.HelioSaver.Entry;
+				OTHER_LDFLAGS = (
+					"-framework",
+					Foundation,
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		D7011AD02A770DED2AE76C31 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		FDC682E35AB408283A751C60 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		37ED7D9F1D85044C67D3BB38 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				OTHER_LDFLAGS = (
+					"-framework",
+					AppKit,
+					"-framework",
+					CoreServices,
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		C3BE61D85AC5B9DB191F3665 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				OTHER_LDFLAGS = (
+					"-framework",
+					AppKit,
+					"-framework",
+					CoreServices,
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		75499C43E57A93F563F88C65 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "MacApp/Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.azhangsan.HelioSaver;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		8EFD848BCEC2859B788DC9F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "MacApp/Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.azhangsan.HelioSaver;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		16CD6F7502B7483228268169 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.azhangsan.HelioSaver.Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		A103FC2BCF9191DD6E5E7AEA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.azhangsan.HelioSaver.Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		3F9CBFA6D2ABA74B5F48A000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		2414A6E88FBA6C5E99209C1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		DAAE278CA2E2D8BE7D22D5B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0A080B75185FD8A9EC697267 /* Build.xcconfig */;
+			buildSettings = {
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ENABLE_TESTABILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+			name = Debug;
+		};
+		83DA2C6E8A0527CBD4140574 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0A080B75185FD8A9EC697267 /* Build.xcconfig */;
+			buildSettings = {
+				CONFIGURATION_BUILD_DIR = "$(SRCROOT)/build";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				GCC_OPTIMIZATION_LEVEL = s;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9763254EBCFD8C46E26B7F9E /* Build configuration list for HelioSolar */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				653810318BAD1C99BB01E5B5 /* Debug */,
+				7DE28C9455C49D76E6824665 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3BB5A53170A00A5111EA00EC /* Build configuration list for HelioCalendar */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EA2A15665C8F4C9A6DC3FD83 /* Debug */,
+				0CC4A5BCE1FA24386E91B52F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8B1F8B194968FFC24B1D4674 /* Build configuration list for HelioLocation */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				87CE2D5320072131CD77D532 /* Debug */,
+				92F8AC01E1FA3612A9FF375C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5F395D22CEC485884E9B1F02 /* Build configuration list for HelioRenderer */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4F7393F9D044D1A06FBF5529 /* Debug */,
+				ED8C68C92DE4A1E259E40299 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		06885B8B036CA5E592A17C69 /* Build configuration list for SaverEntry */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C26B44D2543BF9111A21FB3E /* Debug */,
+				892D0700430ED198313248C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB70944ED0EC4D2832AA10E0 /* Build configuration list for DrawIcon */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D7011AD02A770DED2AE76C31 /* Debug */,
+				FDC682E35AB408283A751C60 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9A0101040397BB3B61FAEC72 /* Build configuration list for DMGLayout */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				37ED7D9F1D85044C67D3BB38 /* Debug */,
+				C3BE61D85AC5B9DB191F3665 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		79894BC40034DB9B77090E1C /* Build configuration list for HelioSaver */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				75499C43E57A93F563F88C65 /* Debug */,
+				8EFD848BCEC2859B788DC9F9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		40FC985645C5DF88995AEBE5 /* Build configuration list for HelioSaverTests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				16CD6F7502B7483228268169 /* Debug */,
+				A103FC2BCF9191DD6E5E7AEA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9202E63EA454C5C6FED9486A /* Build configuration list for Package DMG */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3F9CBFA6D2ABA74B5F48A000 /* Debug */,
+				2414A6E88FBA6C5E99209C1D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		58BC0B3212E180EF4DCCBAEC /* Build configuration list for Project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DAAE278CA2E2D8BE7D22D5B1 /* Debug */,
+				83DA2C6E8A0527CBD4140574 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}

@@ -25,14 +25,16 @@ Each `.saver` includes a copy of its wallpaper. You can install several, switch 
 
 ## Build from source
 
-Source builds use Xcode Command Line Tools and `/usr/bin/python3` on a Mac. Run `xcode-select --install` if the tools are missing. Extract the source ZIP or clone this repository, then double-click [Build-DMG.command](Build-DMG.command) or run the following command at the repository root.
+The app and exported screen savers require macOS 15.0 or later on Apple silicon (ARM64). The project uses Xcode 26.3 with the Swift 6.2.4 compiler in Swift 6 language mode.
 
-```sh
-make dmg
-```
+1. Open [HelioSaver.xcodeproj](HelioSaver.xcodeproj/) and choose **My Mac** as the destination.
+2. Choose **HelioSaver** and press **⌘R** to run the app or **⌘U** to run its unit tests.
+3. Choose **HelioSaver DMG** and press **⌘B**. Xcode builds the Release app and writes the `.dmg` and `.sha256` files to `dist/` at the repository root.
 
-- `build/HelioSaver.app` is a standalone Mac app. Run `make app` to build just the app, or double-click [HelioSaver.command](HelioSaver.command) to build and open it.
-- `dist/` contains the disk image and its SHA-256 checksum. The filename includes the version and build architecture, for example `HelioSaver-0.1.1-arm64.dmg`. The app and screen savers target macOS 13 or later. Tested on macOS 15.7.7 on Apple silicon.
+Double-clicking [Build-DMG.command](Build-DMG.command) or running `make dmg` uses the same Xcode scheme. Set the version and build number in [Build.xcconfig](scripts/Build.xcconfig).
+
+- Run `make app` to build `build/HelioSaver.app` or double-click [HelioSaver.command](HelioSaver.command) to build and open it.
+- The filename includes the version, build number and architecture, for example `HelioSaver-0.1.1-build3-arm64.dmg`.
 - Once you have the app, exporting a saver requires no source tree, Python or Xcode. The default build uses an ad hoc signature and has no Developer ID signature or Apple notarization. macOS may block downloaded copies on other Macs.
 
 ## Try the demo
@@ -108,12 +110,11 @@ The checks exercise single and dual displays, scene selection, previews, signatu
 
 | Directory | Responsibility |
 | --- | --- |
-| [src/app](src/app/) | SwiftUI window, file picker, preview and CLI entry point |
-| [src/generator](src/generator/) | Swift HEIC inspection, bundle assembly and signing |
-| [scripts](scripts/) | Compile app and saver components, draw the icon and package the DMG |
-| [src/saver](src/saver/) | Shared renderer, dynamic settings and translations |
-| [src/solar](src/solar/) | Swift daylight queries and Hangzhou calendar |
-| [src/location](src/location/) | Optional location helper and schedule reader |
+| [MacApp](MacApp/) | SwiftUI app, state management, HEIC preview, CLI and export |
+| [Core](Core/) | Solar engine, Hangzhou calendar and local schedule format |
+| [ScreenSaver](ScreenSaver/) | Plug-in entry, rendering, SwiftUI options and schedule reader |
+| [LocationHelper](LocationHelper/) | Core Location authorization, location fixes and schedule writes |
+| [scripts](scripts/) | Xcode settings, embedded components, icons and disk image packaging |
 | [wallpapers](wallpapers/) | Three original 4K solar HEIC files |
 | [examples](examples/) · [tests](tests/) | Original sample generator and validation |
 

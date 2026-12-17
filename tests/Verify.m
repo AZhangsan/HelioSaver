@@ -12,15 +12,14 @@
 
 @protocol HSRenderChecks
 + (NSBundle *)saverBundle;
+- (NSBundle *)saverBundle;
 + (NSRect)cropForImage:(NSSize)source viewport:(NSSize)target centered:(BOOL)centered;
 + (NSInteger)sceneAtMinute:(NSInteger)minute mode:(NSInteger)mode schedule:(NSArray *)times;
 - (void)selectScene:(NSInteger)index;
 - (NSInteger)sceneAtDate:(NSDate *)date;
 @property(readonly) HSDaylight *sun;
-@property(readonly) NSArray<NSTextField *> *sunLabels;
 @property(readonly) NSImage *picture;
 @property(readonly) NSInteger scene;
-@property(readonly) NSArray<NSDatePicker *> *times;
 @end
 
 typedef ScreenSaverView<HSRenderChecks> HSView;
@@ -116,12 +115,18 @@ int main(int argc, const char *argv[]) {
     CHECK([[(Class<HSRenderChecks>)klass saverBundle].bundleIdentifier isEqual:bundle.bundleIdentifier]);
     HSView *outer = [[klass alloc] initWithFrame:NSMakeRect(0,0,1920,1080) isPreview:NO];
     HSView *inner = [[klass alloc] initWithFrame:NSMakeRect(0,0,1512,982) isPreview:NO];
+    CHECK([outer.saverBundle.bundleURL isEqual:bundle.bundleURL]);
     [outer startAnimation]; [inner startAnimation];
     CHECK([inner isAnimating]);
     if (count > 1) {
         CHECK(inner.hasConfigureSheet && inner.configureSheet != nil);
-        CHECK(inner.times.count == count && inner.sunLabels.count == count);
+        NSWindow *sheet = inner.configureSheet;
+        CHECK(sheet.contentView != nil);
+        [sheet.contentView layoutSubtreeIfNeeded];
+        CHECK(sheet.contentView.fittingSize.width >= 600);
+        CHECK(sheet.contentView.fittingSize.height >= 330);
         CheckSolar(bundle,inner,count);
+        CHECK(inner.sun.transitions.count == count);
         puts("Hangzhou schedule matches live solar calculation for all 1,440 minutes");
     }
     for (NSString *name in @[@"Thumbnail", @"Thumbnail@2x"]) {
@@ -135,6 +140,7 @@ int main(int argc, const char *argv[]) {
     Render(inner,180,116);
     [outer animateOneFrame]; [inner animateOneFrame];
     CHECK(outer.picture && inner.picture && outer.scene == inner.scene);
+    CHECK(outer.picture == inner.picture);
     Render(outer,3840,2160); Render(inner,3024,1964);
     [outer stopAnimation]; outer = nil;
     puts("Single display");
@@ -148,18 +154,21 @@ int main(int argc, const char *argv[]) {
     outer = [[klass alloc] initWithFrame:NSMakeRect(0,0,1920,1080) isPreview:NO];
     [outer startAnimation]; [inner animateOneFrame]; CHECK(outer.scene==inner.scene);
     Render(outer,3840,2160); Render(inner,3024,1964);
-    if (argc == 3) {
-        NSBundle *other = [NSBundle bundleWithPath:@(argv[2])];
+    for (int i = 2; i < argc; ++i) {
+        NSBundle *other = [NSBundle bundleWithPath:@(argv[i])];
         CHECK([other loadAndReturnError:NULL]);
         Class second = other.principalClass;
         CHECK(second && second != klass && [second superclass] == [klass superclass]);
         CHECK([[(Class<HSRenderChecks>)second saverBundle].bundleIdentifier isEqual:other.bundleIdentifier]);
         HSView *next = [[second alloc] initWithFrame:outer.frame isPreview:NO];
+        CHECK([next.saverBundle.bundleURL isEqual:other.bundleURL]);
         [outer selectScene:0]; [next selectScene:0];
         CHECK(outer.picture && next.picture && outer.picture != next.picture);
         CHECK([outer.configureSheet.title isEqual:bundle.infoDictionary[@"CFBundleDisplayName"]]);
         CHECK([next.configureSheet.title isEqual:other.infoDictionary[@"CFBundleDisplayName"]]);
         CHECK([next.sun sceneAtDate:NSDate.date] >= 0);
+        CHECK(next.sun.transitions.count == [other.infoDictionary[@"HSScenes"] integerValue]);
+        CHECK(outer.sun.transitions.count == count);
         puts("Independent screen savers share one renderer");
     }
     [outer stopAnimation]; [inner stopAnimation]; puts("Rendering checks passed");

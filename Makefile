@@ -1,18 +1,14 @@
-APP = build/HelioSaver.app
-SOURCES = $(shell find src -type f \( -name '*.m' -o -name '*.h' -o -name '*.swift' -o -name '*.plist' -o -name '*.strings' \))
-EXAMPLES = wallpapers/Sydney-Opera-House.heic wallpapers/Leifeng-Pagoda.heic wallpapers/Louvre-Pyramid.heic
-
 .PHONY: app dmg test demo verify
 
-app: $(APP)/Contents/MacOS/HelioSaver
+app:
+	./scripts/xcode.sh -scheme HelioSaver -configuration Release build
 
-$(APP)/Contents/MacOS/HelioSaver: $(SOURCES) $(EXAMPLES) scripts/build_app.py scripts/Icon.swift LICENSE Makefile
-	/usr/bin/python3 scripts/build_app.py
-
-dmg: app
-	./scripts/package_dmg.sh
+dmg:
+	./scripts/xcode.sh -scheme "HelioSaver DMG" -configuration Release build
+	@echo "Output directory  $(CURDIR)/dist"
 
 test: app
+	./scripts/xcode.sh -scheme HelioSaver test
 	/usr/bin/python3 -m unittest discover -s tests -v
 
 demo: app

@@ -1,45 +1,40 @@
 #!/bin/bash
-# Build the Finder layout on the image itself so the background alias survives conversion.
+# Build the Finder layout on the mounted volume to preserve the background alias.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-app="build/HelioSaver.app"
-version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")"
-name="HelioSaver-$version-$(uname -m).dmg"
+products="${1:-$PWD/build}"
+app="$products/HelioSaver.app"
+version="$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")"
+build="$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")"
+archs="$(lipo -archs "$app/Contents/MacOS/HelioSaver")"
+name="HelioSaver-$version-build$build-${archs// /-}.dmg"
 mkdir -p dist
-work="$(mktemp -d "dist/.package-XXXXXXXX")"
-volume=""
+work="$(mktemp -d "$PWD/dist/.package-XXXXXXXX")"
+volume="$work/HelioSaver"
+mounted=false
 cleanup() {
-    if [[ -n "$volume" ]]; then
+    if [[ "$mounted" = true ]]; then
         hdiutil detach -quiet "$volume" || { echo "Could not detach $volume" >&2; return 1; }
     fi
     rm -rf "$work"
 }
 trap cleanup EXIT
-
-xcrun clang -O2 -fobjc-arc -framework AppKit -framework CoreServices \
-    scripts/dmg/FinderLayout.m scripts/dmg/Landscape.m -o "$work/layout"
+codesign --verify --deep --strict "$app"
 size_kb="$(du -sk "$app" | cut -f1)"
 hdiutil create -quiet -volname HelioSaver -fs HFS+ -size "$((size_kb / 1024 + 48))m" "$work/writable.dmg"
-hdiutil attach -nobrowse -noautoopen -plist "$work/writable.dmg" > "$work/volume.plist"
-volume="$(/usr/bin/python3 - "$work/volume.plist" <<'PY'
-import plistlib, sys
-with open(sys.argv[1], "rb") as stream:
-    parts = plistlib.load(stream)["system-entities"]
-print(next(p["mount-point"] for p in parts if "mount-point" in p))
-PY
-)"
-[[ "$volume" == /Volumes/* && -d "$volume" ]] || exit 1
+hdiutil attach -quiet -nobrowse -noautoopen -mountpoint "$volume" "$work/writable.dmg"
+mounted=true
 ditto "$app" "$volume/HelioSaver.app"
 codesign --verify --deep --strict "$volume/HelioSaver.app"
 ln -s /Applications "$volume/Applications"
 mkdir "$volume/.background"
-"$work/layout" "$volume"
+"$products/DMGLayout" "$volume"
 cp "$app/Contents/Resources/HelioSaver.icns" "$volume/.VolumeIcon.icns"
 xcrun SetFile -a C "$volume"
 hdiutil detach -quiet "$volume"
-volume=""
+mounted=false
 hdiutil convert -quiet -format UDZO -o "$work/$name" "$work/writable.dmg"
 hdiutil verify -quiet "$work/$name"
-mv -f "$work/$name" "dist/$name"
-(cd dist && shasum -a 256 "$name" > "$name.sha256")
-echo "dist/$name"
+(cd "$work" && shasum -a 256 "$name" > "$name.sha256")
+mv -f "$work/$name" "$work/$name.sha256" dist/
+echo "DMG  $PWD/dist/$name"

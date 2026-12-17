@@ -25,14 +25,16 @@
 
 ## 从源码打包
 
-在 Mac 上用 Xcode 命令行工具和 `/usr/bin/python3` 构建。缺少工具时先运行 `xcode-select --install`。下载并解压源码或克隆仓库后，双击 [Build-DMG.command](Build-DMG.command)，或在项目根目录运行以下命令。
+应用和导出的屏保仅支持搭载 Apple 芯片（ARM64）的 Mac，系统要求为 macOS 15.0 或更高版本。开发环境为 Xcode 26.3，使用 Swift 6.2.4 编译器和 Swift 6 语言模式。
 
-```sh
-make dmg
-```
+1. 双击打开 [HelioSaver.xcodeproj](HelioSaver.xcodeproj/)，运行目标选 **My Mac**。
+2. 选择 **HelioSaver**，按 **⌘R** 调试应用，按 **⌘U** 运行单元测试。
+3. 打包时选择 **HelioSaver DMG**，按 **⌘B**。Xcode 会构建 Release 版应用，在项目的 `dist/` 目录生成 `.dmg` 和 `.sha256`。
 
-- `build/HelioSaver.app` 是可独立运行的图形应用。只构建应用可用 `make app`，也可以双击 [HelioSaver.command](HelioSaver.command) 构建并打开。
-- `dist/` 包含磁盘映像和 SHA-256 校验文件。文件名标明版本和构建架构，例如 `HelioSaver-0.1.1-arm64.dmg`。应用和导出的屏保均以 macOS 13 为最低目标，已在 macOS 15.7.7 的 Apple 芯片 Mac 上测试。
+双击 [Build-DMG.command](Build-DMG.command) 或运行 `make dmg` 会调用同一套 Xcode 打包流程。版本号和构建号在 [Build.xcconfig](scripts/Build.xcconfig) 中设置。
+
+- 单独构建应用可运行 `make app`，输出为 `build/HelioSaver.app`。双击 [HelioSaver.command](HelioSaver.command) 可构建并打开应用。
+- 安装包名称包含版本、构建号和架构，例如 `HelioSaver-0.1.1-build3-arm64.dmg`。
 - 安装应用后，导出屏保无需项目源码、Python 或 Xcode。默认构建使用本地临时签名，未做 Developer ID 签名或 Apple 公证。其他 Mac 打开下载的应用时可能出现安全提示。
 
 ## 运行示例
@@ -108,12 +110,11 @@ make verify    # 额外验证 1、3、5 幅 HEIC、双屏和多款屏保共存
 
 | 目录 | 职责 |
 | --- | --- |
-| [src/app](src/app/) | SwiftUI 窗口、文件选择、预览和命令行入口 |
-| [src/generator](src/generator/) | Swift 生成器，检查 HEIC、组装并签名屏保 |
-| [scripts](scripts/) | 编译应用和屏保组件，制作图标与 DMG |
-| [src/saver](src/saver/) | 共用渲染逻辑、动态设置面板和双语资源 |
-| [src/solar](src/solar/) | Swift 日照查询和杭州备用时间表 |
-| [src/location](src/location/) | 可选定位程序和时间表读取 |
+| [MacApp](MacApp/) | SwiftUI 主窗口、状态管理、HEIC 预览、命令行入口和屏保导出 |
+| [Core](Core/) | 日照计算、杭州备用日历和定位时间表格式 |
+| [ScreenSaver](ScreenSaver/) | 屏保入口、画面渲染、SwiftUI 设置面板和时间表读取 |
+| [LocationHelper](LocationHelper/) | Core Location 授权、定位与时间表写入 |
+| [scripts](scripts/) | Xcode 构建配置、组件嵌入、图标与 DMG 制作 |
 | [wallpapers](wallpapers/) | 三份原创 4K 日照动态 HEIC 壁纸 |
 | [examples](examples/) · [tests](tests/) | 原创示例生成器和测试 |
 
