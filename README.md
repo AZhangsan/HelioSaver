@@ -4,7 +4,9 @@
 
 Turn a HEIC wallpaper into a native macOS screen saver that follows local daylight and fills each display without stretching the image.
 
-**[Download v0.1.1 for Apple silicon · DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.1/HelioSaver-0.1.1-arm64.dmg)** · [Release notes and checksum](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.1)
+**[Download v0.1.2 for Apple silicon · DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.2/HelioSaver-0.1.2-build4-arm64.dmg)** · [SHA-256 checksum](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.2/HelioSaver-0.1.2-build4-arm64.dmg.sha256) · [Release notes](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.2)
+
+Requires a Mac with Apple silicon running macOS 15.0 or later.
 
 ![Sydney Opera House at dawn, sunset and night](docs/assets/sydney-daylight.png)
 
@@ -16,7 +18,7 @@ Each `.saver` includes a copy of its wallpaper. You can install several, switch 
 
 ## Quick start
 
-1. Open the [Apple silicon disk image](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.1/HelioSaver-0.1.1-arm64.dmg) and drag **HelioSaver.app** into **Applications**. If you have the source, [build the app first](#build-from-source).
+1. Open the [Apple silicon disk image](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.2/HelioSaver-0.1.2-build4-arm64.dmg) and drag **HelioSaver.app** into **Applications**. If you have the source, [build the app first](#build-from-source).
 2. Click **Choose HEIC** or drop a file into the window. You can also pick Sydney Opera House, Leifeng Pagoda or the Louvre Pyramid from **Examples**. Clicking a thumbnail changes the preview. The export keeps all frames.
 3. Name your saver and click **Create screen saver**. The default folder is `~/Library/Application Support/HelioSaver/`. Click **Change…** to choose another folder. Solar wallpapers take a little longer while the app calculates the daylight schedule.
 4. Click **Open installer** or double-click the new `.saver` in Finder. After installation, select it in **System Settings → Screen Saver** and click **Preview**. Enable **Show on all Spaces** to use it on every display. [Apple's settings guide](https://support.apple.com/guide/mac-help/mchlp1227/15.0/mac/15.0)
@@ -29,14 +31,15 @@ Click **Show in Finder** below the path to open the output folder. After export,
 
 The app and exported screen savers require macOS 15.0 or later on Apple silicon (ARM64). The project uses Xcode 26.3 with the Swift 6.2.4 compiler in Swift 6 language mode.
 
-1. Open [HelioSaver.xcodeproj](HelioSaver.xcodeproj/) and choose **My Mac** as the destination.
-2. Choose **HelioSaver** and press **⌘R** to run the app or **⌘U** to run its unit tests.
-3. Choose **HelioSaver DMG** and press **⌘B**. Xcode builds the Release app and writes the `.dmg` and `.sha256` files to `dist/` at the repository root.
+1. Open [HelioSaver.xcodeproj](HelioSaver.xcodeproj/) in Xcode.
+2. Click the scheme name in the toolbar, choose **HelioSaver DMG**, and select **My Mac** as the destination. You can also switch schemes under **Product → Scheme**.
+3. Choose **Product → Build** (**⌘B**). The scheme builds the Release app, creates the disk image and verifies it.
+4. When Xcode shows **Build Succeeded**, open `dist/` at the repository root in Finder. This version produces `HelioSaver-0.1.2-build4-arm64.dmg` and its matching `.dmg.sha256` checksum file.
 
-Double-clicking [Build-DMG.command](Build-DMG.command) or running `make dmg` uses the same Xcode scheme. Set the version and build number in [Build.xcconfig](scripts/Build.xcconfig).
+Double-clicking [Build-DMG.command](Build-DMG.command) or running `make dmg` uses the same Xcode scheme. For a new release, set `MARKETING_VERSION` and increment `CURRENT_PROJECT_VERSION` in [Build.xcconfig](scripts/Build.xcconfig). Rebuilding with the same version and build number replaces the matching files.
 
+- Switch to the **HelioSaver** scheme to run the app with **⌘R** or its unit tests with **⌘U**.
 - Run `make app` to build `build/HelioSaver.app` or double-click [HelioSaver.command](HelioSaver.command) to build and open it.
-- The filename includes the version, build number and architecture, for example `HelioSaver-0.1.1-build3-arm64.dmg`.
 - Once you have the app, exporting a saver requires no source tree, Python or Xcode. The default build uses an ad hoc signature and has no Developer ID signature or Apple notarization. macOS may block downloaded copies on other Macs.
 
 ## Try the demo

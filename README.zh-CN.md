@@ -4,7 +4,9 @@
 
 将 HEIC 壁纸制作成 macOS 原生屏保，随当地日照切换画面，在每台显示器上等比例铺满。
 
-**[下载 v0.1.1 · Apple 芯片版 DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.1/HelioSaver-0.1.1-arm64.dmg)** · [发布说明和校验文件](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.1)
+**[下载 v0.1.2 · Apple 芯片版 DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.2/HelioSaver-0.1.2-build4-arm64.dmg)** · [SHA-256 校验文件](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.2/HelioSaver-0.1.2-build4-arm64.dmg.sha256) · [发布说明](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.2)
+
+适用于搭载 Apple 芯片且运行 macOS 15.0 或更高版本的 Mac。
 
 ![悉尼歌剧院的清晨、傍晚和夜晚](docs/assets/sydney-daylight.png)
 
@@ -16,7 +18,7 @@
 
 ## 快速开始
 
-1. 打开 [Apple 芯片版 DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.1/HelioSaver-0.1.1-arm64.dmg)，把 **HelioSaver.app** 拖入「应用程序」并打开。只有源码时，可按下面的[打包步骤](#从源码打包)生成应用。
+1. 打开 [Apple 芯片版 DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.2/HelioSaver-0.1.2-build4-arm64.dmg)，把 **HelioSaver.app** 拖入「应用程序」并打开。只有源码时，可按下面的[打包步骤](#从源码打包)生成应用。
 2. 点「选择 HEIC」或把文件拖入窗口。也可以从「示例壁纸」选择悉尼歌剧院、雷峰塔或卢浮宫。点击缩略图只会改变预览，导出时保留整份 HEIC。
 3. 输入屏保名称，确认输出位置，点「生成屏保」。默认保存到 `~/Library/Application Support/HelioSaver/`，可点「更改…」选择其他目录。动态壁纸会在本机计算日照时间表。
 4. 完成后点「打开安装程序」，或在访达中双击生成的 `.saver`。安装后到**系统设置 → 屏幕保护程序**选择并预览。多屏同显时可打开「在所有空间中显示」。[Apple 设置说明](https://support.apple.com/zh-cn/guide/mac-help/mchlp1227/15.0/mac/15.0)
@@ -27,16 +29,17 @@
 
 ## 从源码打包
 
-应用和导出的屏保仅支持搭载 Apple 芯片（ARM64）的 Mac，系统要求为 macOS 15.0 或更高版本。开发环境为 Xcode 26.3，使用 Swift 6.2.4 编译器和 Swift 6 语言模式。
+项目使用 Xcode 26.3、Swift 6.2.4 编译器和 Swift 6 语言模式。应用和导出的屏保均以 macOS 15.0 为最低系统版本，仅支持 ARM64。
 
-1. 双击打开 [HelioSaver.xcodeproj](HelioSaver.xcodeproj/)，运行目标选 **My Mac**。
-2. 选择 **HelioSaver**，按 **⌘R** 调试应用，按 **⌘U** 运行单元测试。
-3. 打包时选择 **HelioSaver DMG**，按 **⌘B**。Xcode 会构建 Release 版应用，在项目的 `dist/` 目录生成 `.dmg` 和 `.sha256`。
+1. 在 Xcode 中打开 [HelioSaver.xcodeproj](HelioSaver.xcodeproj/)。
+2. 点击顶部工具栏中的方案名，选择 **HelioSaver DMG**，运行目标选 **My Mac**。也可以从 **Product → Scheme** 菜单切换方案。
+3. 选择 **Product → Build**（**⌘B**）。该方案会构建 Release 版应用，制作并校验磁盘映像。
+4. 看到 **Build Succeeded** 后，在访达中打开项目根目录下的 `dist/`。本版生成 `HelioSaver-0.1.2-build4-arm64.dmg` 和同名的 `.dmg.sha256` 校验文件。
 
-双击 [Build-DMG.command](Build-DMG.command) 或运行 `make dmg` 会调用同一套 Xcode 打包流程。版本号和构建号在 [Build.xcconfig](scripts/Build.xcconfig) 中设置。
+双击 [Build-DMG.command](Build-DMG.command) 或运行 `make dmg` 会调用同一套 Xcode 打包流程。发布新版本时，在 [Build.xcconfig](scripts/Build.xcconfig) 中设置版本号 `MARKETING_VERSION` 并递增构建号 `CURRENT_PROJECT_VERSION`。使用相同版本号和构建号重新打包会替换同名文件。
 
+- 调试或测试时，切换到 **HelioSaver** 方案，按 **⌘R** 运行应用，按 **⌘U** 运行单元测试。
 - 单独构建应用可运行 `make app`，输出为 `build/HelioSaver.app`。双击 [HelioSaver.command](HelioSaver.command) 可构建并打开应用。
-- 安装包名称包含版本、构建号和架构，例如 `HelioSaver-0.1.1-build3-arm64.dmg`。
 - 安装应用后，导出屏保无需项目源码、Python 或 Xcode。默认构建使用本地临时签名，未做 Developer ID 签名或 Apple 公证。其他 Mac 打开下载的应用时可能出现安全提示。
 
 ## 运行示例

@@ -1,11 +1,20 @@
 # Changelog · 版本记录
 
-## Unreleased · 待发布
+## [v0.1.2](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.2) · 2026-12-17 · Build 4
 
+**中文**
+
+- 应用和新生成的屏保仅支持搭载 Apple 芯片的 Mac，最低系统版本从 macOS 13 提升到 macOS 15.0。
 - 应用和命令行默认将屏保保存到 `~/Library/Application Support/HelioSaver/`，仍可指定其他输出目录。
 - 「在访达里显示」常驻输出路径下方。生成前点击可打开输出目录，生成后点击可选中新生成的 `.saver`。文件移走后，按钮会重新打开输出目录。
+- 项目已迁移到 Swift 6。用 Xcode 打开工程，选择 **HelioSaver DMG** 方案并按 **⌘B**，即可生成 DMG 和 SHA-256 校验文件。
+
+**English**
+
+- The app and newly exported screen savers require Apple silicon. The minimum macOS version has increased from 13 to 15.0.
 - The app and CLI now save screen savers to `~/Library/Application Support/HelioSaver/` by default. You can still choose another folder.
 - **Show in Finder** stays below the output path. It opens the folder before export and selects the new `.saver` afterward. If you move the file, the button opens the folder again.
+- The project now uses Swift 6. In Xcode, select the **HelioSaver DMG** scheme and press **⌘B** to build the disk image and SHA-256 checksum file.
 
 ## [v0.1.1](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.1) · 2026-12-16
 
