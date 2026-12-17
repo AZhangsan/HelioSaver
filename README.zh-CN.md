@@ -18,8 +18,10 @@
 
 1. 打开 [Apple 芯片版 DMG](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.1/HelioSaver-0.1.1-arm64.dmg)，把 **HelioSaver.app** 拖入「应用程序」并打开。只有源码时，可按下面的[打包步骤](#从源码打包)生成应用。
 2. 点「选择 HEIC」或把文件拖入窗口。也可以从「示例壁纸」选择悉尼歌剧院、雷峰塔或卢浮宫。点击缩略图只会改变预览，导出时保留整份 HEIC。
-3. 输入屏保名称，确认输出位置，点「生成屏保」。默认保存到 `~/Downloads/HelioSaver/`。动态壁纸会在本机计算日照时间表。
+3. 输入屏保名称，确认输出位置，点「生成屏保」。默认保存到 `~/Library/Application Support/HelioSaver/`，可点「更改…」选择其他目录。动态壁纸会在本机计算日照时间表。
 4. 完成后点「打开安装程序」，或在访达中双击生成的 `.saver`。安装后到**系统设置 → 屏幕保护程序**选择并预览。多屏同显时可打开「在所有空间中显示」。[Apple 设置说明](https://support.apple.com/zh-cn/guide/mac-help/mchlp1227/15.0/mac/15.0)
+
+点输出路径下方的「在访达里显示」，生成前会打开输出目录，生成后会选中新生成的 `.saver` 文件。
 
 <img src="docs/assets/app-zh.png" width="800" alt="HelioSaver 中文界面，左边预览悉尼歌剧院五个时段，右边设置屏保名称与输出位置">
 
@@ -81,7 +83,7 @@ open "build/savers/Sydney Harbour.saver"
 
 **日照与升级。** 从 v0.1.1 起，HelioSaver 在本机计算太阳位置。每份动态屏保都内置六个自然年的杭州备用时间表。原有屏保要使用新算法，请用新版重新生成并安装。[查看架构与回退规则](docs/architecture.md)
 
-**卸载。** 先切换到其他屏保，退出系统设置，再删除 `~/Library/Screen Savers/` 下对应的 `.saver`。如需清理时间表，可一并删除对应的数据目录。删除下载目录里的安装包不会影响已安装的屏保。
+**卸载。** 先切换到其他屏保，退出系统设置，再删除 `~/Library/Screen Savers/` 下对应的 `.saver`。如需清理时间表，可一并删除对应的数据目录。删除输出目录里的安装包不会影响已安装的屏保。
 
 ## 开发与测试
 

@@ -41,6 +41,16 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertFalse(list(self.output.glob(".heliosaver-*")))
 
+    def test_default_output_in_user_application_support(self):
+        # 使用独立的用户目录，避免把测试屏保写到真实的应用数据目录。
+        env = dict(os.environ, HOME=str(self.root), CFFIXED_USER_HOME=str(self.root))
+        result = subprocess.run([EXEC, "--build", self.photo, self.root.name],
+                                text=True, capture_output=True, env=env, check=True)
+        folder = self.root / "Library/Application Support/HelioSaver"
+        target = folder / (self.root.name + ".saver")
+        self.assertEqual(Path(result.stdout.splitlines()[-1]).resolve(), target.resolve())
+        self.assertTrue((target / "Contents/Resources/Wallpaper.heic").is_file())
+
     def test_unicode_and_whitespace(self):
         target = self.export("  杭州 Cafe\u0301 ", success=True)
         self.assertEqual(unicodedata.normalize("NFC", target.name), "杭州 Café.saver")

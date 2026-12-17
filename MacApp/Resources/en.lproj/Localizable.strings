@@ -32,6 +32,7 @@
 "error.sign" = "Could not sign or verify the screen saver. Try a local folder on your Mac.";
 "error.solar" = "Could not generate the daylight schedule. Choose a solar HEIC or a still image.";
 "error.install" = "Could not open the installer. Open the .saver file in Finder.";
+"error.reveal" = "Could not show the output folder in Finder. Check that the folder is available.";
 "quit.title" = "A screen saver is being created";
 "quit.note" = "Wait for the export to finish before closing HelioSaver.";
 "ok" = "OK";

@@ -21,12 +21,6 @@ struct ExportFooter: View {
                 Label(text("local"), systemImage: "lock.fill").foregroundStyle(.secondary)
             }
             Spacer()
-            if let result = model.result {
-                Button(text("reveal")) {
-                    NSWorkspace.shared.activateFileViewerSelecting([result])
-                }
-                .controlSize(.large)
-            }
         }
     }
 }

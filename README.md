@@ -18,8 +18,10 @@ Each `.saver` includes a copy of its wallpaper. You can install several, switch 
 
 1. Open the [Apple silicon disk image](https://github.com/AZhangsan/HelioSaver/releases/download/v0.1.1/HelioSaver-0.1.1-arm64.dmg) and drag **HelioSaver.app** into **Applications**. If you have the source, [build the app first](#build-from-source).
 2. Click **Choose HEIC** or drop a file into the window. You can also pick Sydney Opera House, Leifeng Pagoda or the Louvre Pyramid from **Examples**. Clicking a thumbnail changes the preview. The export keeps all frames.
-3. Name your saver, choose a folder and click **Create screen saver**. The default is `~/Downloads/HelioSaver/`. Solar wallpapers take a little longer while the app calculates the daylight schedule.
+3. Name your saver and click **Create screen saver**. The default folder is `~/Library/Application Support/HelioSaver/`. Click **Change…** to choose another folder. Solar wallpapers take a little longer while the app calculates the daylight schedule.
 4. Click **Open installer** or double-click the new `.saver` in Finder. After installation, select it in **System Settings → Screen Saver** and click **Preview**. Enable **Show on all Spaces** to use it on every display. [Apple's settings guide](https://support.apple.com/guide/mac-help/mchlp1227/15.0/mac/15.0)
+
+Click **Show in Finder** below the path to open the output folder. After export, the same button selects the new `.saver` file.
 
 <img src="docs/assets/app-en.png" width="800" alt="HelioSaver with five scenes of Sydney Harbour and controls for the name and output folder">
 
@@ -81,7 +83,7 @@ The HEIC maps the sun's position to a scene. On December 15, 2026 in Hangzhou, t
 
 **Daylight and upgrades.** Starting with v0.1.1, HelioSaver calculates the sun’s position locally. Each dynamic saver includes six calendar years of fallback schedules for Hangzhou. To use the new calculation in an existing saver, generate and install it again. [Architecture and fallback behavior](docs/architecture.md)
 
-**Removal.** Select another saver, close System Settings and remove the installed copy from `~/Library/Screen Savers/`. You can also remove its matching schedule folder. Deleting the installer in Downloads leaves the installed copy intact.
+**Removal.** Select another saver, close System Settings and remove the installed copy from `~/Library/Screen Savers/`. You can also remove its matching schedule folder. Deleting the installer in the output folder leaves the installed copy intact.
 
 ## Development
 

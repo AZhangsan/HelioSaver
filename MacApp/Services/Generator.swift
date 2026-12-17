@@ -2,8 +2,8 @@ import CryptoKit
 import Foundation
 
 struct Generator: Sendable {
-    static let defaultOutput = FileManager.default.homeDirectoryForCurrentUser
-        .appendingPathComponent("Downloads/HelioSaver", isDirectory: true)
+    static let defaultOutput = URL.applicationSupportDirectory
+        .appendingPathComponent("HelioSaver", isDirectory: true)
     let image: URL
     let name: String
     let output: URL

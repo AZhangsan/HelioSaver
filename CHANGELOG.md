@@ -1,5 +1,12 @@
 # Changelog · 版本记录
 
+## Unreleased · 待发布
+
+- 应用和命令行默认将屏保保存到 `~/Library/Application Support/HelioSaver/`，仍可指定其他输出目录。
+- 「在访达里显示」常驻输出路径下方。生成前点击可打开输出目录，生成后点击可选中新生成的 `.saver`。文件移走后，按钮会重新打开输出目录。
+- The app and CLI now save screen savers to `~/Library/Application Support/HelioSaver/` by default. You can still choose another folder.
+- **Show in Finder** stays below the output path. It opens the folder before export and selects the new `.saver` afterward. If you move the file, the button opens the folder again.
+
 ## [v0.1.1](https://github.com/AZhangsan/HelioSaver/releases/tag/v0.1.1) · 2026-12-16
 
 - 修复 macOS 27.2.1 上的动态屏保生成失败。导出和定位切换改用本地 USNO 日照计算。

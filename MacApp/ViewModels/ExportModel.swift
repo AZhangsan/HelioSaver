@@ -32,6 +32,21 @@ final class ExportModel: ObservableObject {
         if let url = FilePanels.chooseFolder(startingAt: folder) { folder = url }
     }
 
+    func showInFinder() {
+        Task { [folder, result] in
+            do {
+                let selection = try await FilePanels.finderSelection(for: result, in: folder)
+                guard self.folder == folder, self.result == result else { return }
+                if result != nil && selection == nil { self.result = nil }
+                if !NSWorkspace.shared.selectFile(selection?.path, inFileViewerRootedAtPath: folder.path) {
+                    problem = text("error.reveal")
+                }
+            } catch {
+                problem = error.localizedDescription
+            }
+        }
+    }
+
     func load(_ url: URL, suggestedName: String? = nil) {
         guard !exporting else { return }
         previewTask?.cancel()

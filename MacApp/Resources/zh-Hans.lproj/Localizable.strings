@@ -23,7 +23,7 @@
 "status.read" = "正在读取预览…";
 "ready" = "屏保已生成";
 "install" = "打开安装程序";
-"reveal" = "在访达中显示";
+"reveal" = "在访达里显示";
 "error.image" = "请选择可以正常打开的 HEIC 文件。";
 "error.count" = "请选择静态 HEIC，或包含 3 幅或 5 幅画面的日照 HEIC。";
 "error.name" = "请输入 1 至 40 个字符，去掉开头的点、路径分隔符和 .saver 后缀。";
@@ -32,6 +32,7 @@
 "error.sign" = "屏保签名或校验失败，请尝试保存到 Mac 的本地文件夹。";
 "error.solar" = "无法生成日照表。请确认 HEIC 包含有效的日照信息，或选择静态 HEIC。";
 "error.install" = "无法打开安装程序，请在访达中双击 .saver 文件。";
+"error.reveal" = "无法在访达里显示输出位置，请检查文件夹是否可用。";
 "quit.title" = "正在生成屏保";
 "quit.note" = "请等导出完成后再关闭 HelioSaver。";
 "ok" = "好";
